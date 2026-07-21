@@ -14,7 +14,7 @@
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
   "limits": { "cpu_ms": 30 },
   "placement": { "mode": "smart" },
-  "cache": {"enabled": true},
+  "cache": { "enabled": true },
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": false, "persist": false },
