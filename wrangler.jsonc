@@ -14,11 +14,13 @@
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
   "limits": { "cpu_ms": 30 },
   "placement": { "mode": "smart" },
+  "cache": {"enabled": true},
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": false, "persist": false },
     "traces": { "enabled": true, "persist": false }
   },
   "upload_source_maps": false,
-  "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }]
+  "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }],
+  "send_metrics": false
 }

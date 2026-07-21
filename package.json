@@ -9,6 +9,7 @@
     "deploy": "npm run build && wrangler deploy",
     "preview": "astro preview",
     "preview:cf": "npm run build && wrangler dev",
+    "types": "wrangler types",
     "astro": "astro",
     "design:lint": "npx --yes @google/design.md lint DESIGN.md",
     "design:spec": "npx --yes @google/design.md spec",
