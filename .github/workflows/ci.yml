@@ -15,7 +15,17 @@ jobs:
           node-version: "26"
           cache: npm
 
+      - name: Cache node_modules
+        uses: actions/cache@v7
+        id: node-modules-cache
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
       - run: npm ci
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
 
       - name: Format check
         run: npm run format:check
