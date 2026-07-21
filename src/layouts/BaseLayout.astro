@@ -1,0 +1,62 @@
+---
+import CodeCopy from "@/components/CodeCopy.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import "@/styles/global.css";
+import { arabic_terms } from "@/constants";
+import { formattedDate } from "@/utils";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title === arabic_terms.title ? title : `${title} · ${arabic_terms.title}`;
+const year = formattedDate(new Date());
+---
+
+<!doctype html>
+<html dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{fullTitle}</title>
+        {description && <meta name="description" content={description} />}
+        <meta property="og:title" content={fullTitle}>
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="ar">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link
+            rel="preload"
+            href="/fonts/thmanyah-sans-400.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link rel="alternate" type="application/rss+xml" title={arabic_terms.title} href="/rss.xml">
+        <script is:inline>
+        (() => {
+            var t = localStorage.getItem("theme");
+            if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+        </script>
+        <slot name="head" />
+    </head>
+    <body>
+        <nav class="shell flex items-center justify-between py-6">
+            <a href="/" class="text-lg font-bold">{arabic_terms.title}</a>
+            <ThemeToggle />
+        </nav>
+        <main class="shell pb-16">
+            <slot />
+        </main>
+        <footer class="shell pb-8 text-sm text-warm-secondary flex justify-between">
+            <p>{arabic_terms.description}</p>
+            <p class="tracking-[0.25rem]">{arabic_terms.last_updated}: {year}</p>
+        </footer>
+        <CodeCopy />
+    </body>
+</html>

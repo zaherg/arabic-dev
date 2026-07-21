@@ -1,0 +1,27 @@
+---
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
+import { type CollectionEntry, getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("posts");
+    return posts.map((post: CollectionEntry<"posts">) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+const { post }: { post: CollectionEntry<"posts"> } = Astro.props;
+const { Content } = await render(post);
+const wordCount = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const readingTime = Math.max(1, Math.round(wordCount / 150));
+---
+
+<ArticleLayout
+    title={post.data.title}
+    date={post.data.date}
+    categories={post.data.categories}
+    description={post.data.description}
+    readingTime={readingTime}
+>
+    <Content />
+</ArticleLayout>

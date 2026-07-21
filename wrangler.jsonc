@@ -1,0 +1,24 @@
+/**
+ * Cloudflare configuration for the @astrojs/cloudflare adapter.
+ * The `main` field points to the adapter's unified entrypoint, which handles
+ * both `astro dev` and `wrangler deploy` (no built file reference required).
+ * Static assets are served from dist/ via the ASSETS binding.
+ * https://docs.astro.build/en/guides/integrations-guide/cloudflare/#changed-wrangler-entrypoint-configuration
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arabic-dev-blog",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-05-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
+  "limits": { "cpu_ms": 30 },
+  "placement": { "mode": "smart" },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false, "persist": false },
+    "traces": { "enabled": true, "persist": false }
+  },
+  "upload_source_maps": false,
+  "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }]
+}

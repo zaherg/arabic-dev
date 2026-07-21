@@ -1,0 +1,66 @@
+---
+import ArticlePreview from "@/components/ArticlePreview.astro";
+import CategoryPill from "@/components/CategoryPill.astro";
+import { arabic_terms } from "@/constants";
+import { formattedDate, readingTimeLabel } from "@/utils";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+interface Props {
+    latest: CollectionEntry<"posts">;
+    older: CollectionEntry<"posts">[];
+}
+
+const { latest, older } = Astro.props;
+const { Content } = await render(latest);
+const formatted = formattedDate(latest.data.date);
+const wordCount = latest.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const readingTime = Math.max(1, Math.round(wordCount / 150));
+
+const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: latest.data.title,
+    description: latest.data.description,
+    datePublished: latest.data.date.toISOString(),
+    inLanguage: "ar",
+});
+---
+
+<script is:inline slot="head" type="application/ld+json" set:html={jsonLd} />
+
+<header class="mb-8">
+    <h1 class="text-3xl leading-snug font-bold">{latest.data.title}</h1>
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-warm-secondary">
+        <time datetime={latest.data.date.toISOString()}>{formatted}</time>
+        <span>&middot; {readingTimeLabel(readingTime)}</span>
+        {latest.data.categories.map((c) => <CategoryPill name={c} />)}
+    </div>
+</header>
+<article class="prose">
+    <Content />
+</article>
+
+{older.length > 0 && (
+    <>
+        <hr class="my-12 border-warm-border" />
+        <section>
+            <h2 class="text-2xl font-bold my-8">{arabic_terms.previous_articles}</h2>
+            {older.slice(0, 20).map((p) => (
+                <ArticlePreview
+                    title={p.data.title}
+                    date={p.data.date}
+                    description={p.data.description}
+                    href={`/posts/${p.id}/`}
+                />
+            ))}
+        </section>
+    </>
+)}
+{older.length > 20 && (
+    <div class="mt-8">
+        <a href="/posts/" class="text-warm-accent hover:underline">
+            → {arabic_terms.more_articles}
+        </a>
+    </div>
+)}

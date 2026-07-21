@@ -1,0 +1,25 @@
+---
+import { formattedDate } from "@/utils";
+
+interface Props {
+    title: string;
+    date: Date;
+    description?: string;
+    href: string;
+}
+
+const { title, date, description, href } = Astro.props;
+const formatted = formattedDate(date);
+---
+
+<article class="border-b border-warm-border py-5 last:border-b-0">
+    <span class="flex justify-between my-4">
+        <h2 class="text-xl font-bold line-clamp-1">
+            <a href={href} class="hover:text-warm-accent">{title}</a>
+        </h2>
+        <time class="text-sm tracking-[0.25rem] text-warm-secondary" datetime={date.toISOString()}
+            >{formatted}</time
+        >
+    </span>
+    {description && <p class="mt-1 line-clamp-1 text-warm-secondary">{description}</p>}
+</article>

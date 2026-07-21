@@ -1,0 +1,426 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-warm-bg: var(--c-bg);
+    --color-warm-text: var(--c-text);
+    --color-warm-secondary: var(--c-secondary);
+    --color-warm-accent: var(--c-accent);
+    --color-warm-code-bg: var(--c-code-bg);
+    --color-warm-note: var(--c-note);
+    --color-warm-warning: var(--c-warning);
+    --color-warm-border: var(--c-border);
+
+    --font-arabic: 'Thmanyah Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --font-code: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+    --c-bg: #fbf7f0;
+    --c-text: #1a1714;
+    --c-secondary: #6b5e53;
+    --c-accent: #c75b39;
+    --c-code-bg: #f0ebe3;
+    --c-note: #f3efe8;
+    --c-warning: #fff3e0;
+    --c-border: #e8e0d5;
+}
+
+.dark {
+    --c-bg: #1b1917;
+    --c-text: #e8e1d5;
+    --c-secondary: #9e9487;
+    --c-accent: #d47a5a;
+    --c-code-bg: #252220;
+    --c-note: #242220;
+    --c-warning: #2c2418;
+    --c-border: #2d2a27;
+}
+
+@font-face {
+    font-family: 'Thmanyah Sans';
+    src: url('/fonts/thmanyah-sans-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah Sans';
+    src: url('/fonts/thmanyah-sans-500.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah Sans';
+    src: url('/fonts/thmanyah-sans-700.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Monaspace Neon';
+    src: url('/fonts/monaspace-neon-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: optional;
+}
+
+@font-face {
+    font-family: 'Monaspace Neon';
+    src: url('/fonts/monaspace-neon-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: optional;
+}
+
+/* page chrome width: nav / main / footer share this */
+.shell {
+    margin-inline: auto;
+    max-width: 42rem;
+    /* max-w-2xl */
+    padding-inline: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .shell {
+        max-width: 56rem;
+        /* max-w-4xl */
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    ::selection {
+        background-color: var(--c-accent);
+        color: var(--c-bg);
+    }
+
+    body {
+        background-color: var(--c-bg);
+        color: var(--c-text);
+        font-family: var(--font-arabic);
+        font-size: 16px;
+        line-height: 1.8;
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+        body {
+            font-size: 18px;
+        }
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+        color: #000;
+        font-size: 12pt;
+    }
+
+    nav,
+    footer,
+    #theme-toggle,
+    .code-copy {
+        display: none;
+    }
+
+    .prose pre,
+    .prose :where(code):not(:where(pre code)) {
+        background: #f5f5f5;
+        border: 1px solid #ccc;
+    }
+
+    .prose blockquote,
+    .callout {
+        background: #f9f9f9;
+    }
+
+    .astro-code,
+    .astro-code span {
+        /* biome-ignore lint/complexity/noImportantStyles: shiki injects inline color, print must override */
+        color: #000 !important;
+    }
+}
+
+/* prose skinning: warm palette via typography plugin variables */
+.prose {
+    --tw-prose-body: var(--c-text);
+    --tw-prose-headings: var(--c-text);
+    --tw-prose-lead: var(--c-secondary);
+    --tw-prose-links: var(--c-accent);
+    --tw-prose-bold: var(--c-text);
+    --tw-prose-counters: var(--c-secondary);
+    --tw-prose-bullets: var(--c-accent);
+    --tw-prose-hr: var(--c-border);
+    --tw-prose-quotes: var(--c-secondary);
+    --tw-prose-quote-borders: var(--c-accent);
+    --tw-prose-captions: var(--c-secondary);
+    --tw-prose-kbd: var(--c-text);
+    --tw-prose-code: var(--c-text);
+    --tw-prose-pre-code: var(--c-text);
+    --tw-prose-pre-bg: var(--c-code-bg);
+    --tw-prose-th-borders: var(--c-border);
+    --tw-prose-td-borders: var(--c-border);
+
+    max-width: none;
+}
+
+.prose h2 {
+    font-size: 1.5rem;
+}
+
+.prose h3 {
+    font-size: 1.25rem;
+}
+
+.prose a {
+    text-decoration: none;
+}
+
+.prose a:hover {
+    text-decoration: underline;
+}
+
+/* external link marker — also auto-added by markdown plugin */
+a.external::after {
+    content: '';
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-inline-start: 0.3em;
+    vertical-align: -0.05em;
+    background-color: currentColor;
+    opacity: 0.75;
+    mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    -webkit-mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+.prose blockquote,
+.callout {
+    border: none;
+    border-inline-start: 4px solid var(--c-accent);
+    background-color: var(--c-note);
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+}
+
+.prose blockquote {
+    font-style: normal;
+}
+
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+    content: none;
+}
+
+/* callouts: tint over --c-bg; dark only flips fg/edge (bg follows --c-bg) */
+.callout {
+    margin-block: 1.5rem;
+}
+
+.callout.callout-warning {
+    --callout-tint: var(--color-red-500);
+    --callout-edge: var(--color-red-700);
+    --callout-fg: var(--color-red-900);
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
+}
+
+.dark .callout.callout-warning {
+    --callout-edge: var(--color-red-400);
+    --callout-fg: var(--color-red-200);
+}
+
+.callout.callout-note {
+    --callout-tint: var(--color-blue-500);
+    --callout-edge: var(--color-blue-700);
+    --callout-fg: var(--color-blue-900);
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='16' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12.01' y2='8'/%3E%3C/svg%3E");
+}
+
+.dark .callout.callout-note {
+    --callout-edge: var(--color-blue-400);
+    --callout-fg: var(--color-blue-200);
+}
+
+.callout.callout-tip {
+    --callout-tint: var(--color-yellow-500);
+    --callout-edge: var(--color-yellow-700);
+    --callout-fg: var(--color-yellow-900);
+    --callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+}
+
+.dark .callout.callout-tip {
+    --callout-edge: var(--color-yellow-400);
+    --callout-fg: var(--color-yellow-200);
+}
+
+.callout.callout-warning,
+.callout.callout-note,
+.callout.callout-tip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--callout-fg);
+    background-color: color-mix(in oklab, var(--callout-tint) 20%, var(--c-bg));
+    border-inline-start-color: color-mix(in oklab, var(--callout-edge) 55%, transparent);
+}
+
+/* icon after text in flex order → sits at inline-end (left in RTL) and reserves width */
+.callout.callout-warning::before,
+.callout.callout-note::before,
+.callout.callout-tip::before {
+    content: '';
+    order: 1;
+    flex: 0 0 1.4rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-inline-end: 0.35rem; /* air between icon and box edge */
+    background-color: currentColor;
+    mask: var(--callout-icon) center / contain no-repeat;
+    -webkit-mask: var(--callout-icon) center / contain no-repeat;
+}
+
+.callout.callout-warning > *,
+.callout.callout-note > *,
+.callout.callout-tip > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.callout-title {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.prose :where(ul, ol) {
+    padding-left: 0;
+    padding-inline-start: 1.625em;
+}
+
+.prose :where(code):not(:where(pre code)) {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+    font-weight: 400;
+    background-color: var(--c-code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 0.25rem;
+}
+
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+    content: none;
+}
+
+@layer components {
+    .prose pre {
+        font-family: var(--font-code);
+        font-size: 0.9em;
+        background-color: var(--c-code-bg);
+        border: 1px solid var(--c-border);
+        border-radius: 0.5rem;
+        direction: ltr;
+        text-align: left;
+    }
+
+    .prose .code-block {
+        position: relative;
+        margin-block: 1.25em;
+    }
+
+    .prose .code-block pre {
+        margin-block: 0;
+        padding-top: 2.75rem; /* room for copy btn */
+    }
+
+    .code-copy {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem; /* code blocks are LTR; grows left */
+        z-index: 1;
+        display: inline-flex;
+        flex-direction: row-reverse; /* icon pinned to the right edge */
+        align-items: center;
+        gap: 0;
+        min-height: 2.25rem;
+        padding: 0.35rem 0.55rem;
+        font-family: var(--font-arabic);
+        font-size: 0.8125rem;
+        line-height: 1.6; /* Arabic glyphs need vertical room */
+        color: var(--c-secondary);
+        background-color: var(--c-bg);
+        border: 1px solid var(--c-border);
+        border-radius: 0.375rem;
+        cursor: pointer;
+        transition:
+            gap 0.2s ease,
+            color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    .code-copy-icon {
+        flex: 0 0 auto;
+    }
+
+    /* expand without max-width guess (was clipping Arabic glyphs) */
+    .code-copy-label {
+        display: grid;
+        grid-template-columns: 0fr;
+        opacity: 0;
+        transition:
+            grid-template-columns 0.2s ease,
+            opacity 0.15s ease;
+    }
+
+    .code-copy-label > span {
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: visible;
+        white-space: nowrap;
+    }
+
+    .code-copy:hover,
+    .code-copy:focus-visible,
+    .code-copy.is-done {
+        gap: 0.45rem;
+        color: var(--c-text);
+        border-color: var(--c-accent);
+    }
+
+    .code-copy:hover .code-copy-label,
+    .code-copy:focus-visible .code-copy-label,
+    .code-copy.is-done .code-copy-label {
+        grid-template-columns: 1fr;
+        opacity: 1;
+    }
+
+    .code-copy.is-done {
+        color: var(--c-accent);
+    }
+}
+
+/* shiki dual theme: text via --shiki-*; bg forced over inline style */
+.astro-code {
+    /* biome-ignore lint/complexity/noImportantStyles: shiki sets background-color via inline style */
+    background-color: var(--c-code-bg) !important;
+}
+
+.astro-code,
+.astro-code span {
+    color: var(--shiki-light);
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+    color: var(--shiki-dark);
+}

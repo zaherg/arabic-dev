@@ -1,0 +1,26 @@
+---
+import ArticlePreview from "@/components/ArticlePreview.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { sortedPosts } from "@/utils";
+import { getCollection } from "astro:content";
+
+const posts = sortedPosts(await getCollection("posts"));
+---
+
+<BaseLayout title="جميع المقالات" description="أرشيف المقالات">
+    <h1 class="mb-8 text-3xl font-bold">جميع المقالات</h1>
+    {posts.length === 0 ? (
+        <p class="text-warm-secondary">لا توجد مقالات بعد.</p>
+    ) : (
+        <section>
+            {posts.map((p) => (
+                <ArticlePreview
+                    title={p.data.title}
+                    date={p.data.date}
+                    description={p.data.description}
+                    href={`/posts/${p.id}/`}
+                />
+            ))}
+        </section>
+    )}
+</BaseLayout>
