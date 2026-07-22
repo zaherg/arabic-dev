@@ -6,7 +6,7 @@
  * https://docs.astro.build/en/guides/integrations-guide/cloudflare/#changed-wrangler-entrypoint-configuration
  */
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "arabic-dev-blog",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-07-21",
