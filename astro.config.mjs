@@ -59,7 +59,7 @@ const umamiAnalytics = () => {
               script.src = "${UMAMI_ORIGIN}/script.js";
               script.defer = true;
               script.setAttribute("data-website-id", "${UMAMI_WEBSITE_ID}");
-              script.setAttribute("data-domains", "zaher.dev");
+              script.setAttribute("data-domains", "arabic.dev");
               script.setAttribute("data-host-url", "${UMAMI_ORIGIN}");
 
               if (viewTransitionsEnabled) {
