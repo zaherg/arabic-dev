@@ -5,6 +5,10 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
+const UMAMI_WEBSITE_ID =
+    process.env.PUBLIC_UMAMI_WEBSITE_ID || "2b19d504-a7d9-4dd3-9c1f-eae6b66e5d5e";
+const UMAMI_ORIGIN = "https://um.nanosite.app";
+
 const callouts = {
     name: "callouts",
     containerDirective(node, ctx) {
@@ -38,6 +42,39 @@ const externalLinks = {
     },
 };
 
+const umamiAnalytics = () => {
+    return {
+        name: "umami-analytics",
+        hooks: {
+            "astro:config:setup"({ command, injectScript }) {
+                injectScript(
+                    "head-inline",
+                    `
+            (function () {
+              ${command === "dev" ? 'localStorage.setItem("umami.disabled", "1");' : ""}
+
+              var script = document.createElement("script");
+              var viewTransitionsEnabled = document.querySelector("meta[name='astro-view-transitions-enabled']")?.content;
+
+              script.src = "${UMAMI_ORIGIN}/script.js";
+              script.defer = true;
+              script.setAttribute("data-website-id", "${UMAMI_WEBSITE_ID}");
+              script.setAttribute("data-domains", "zaher.dev");
+              script.setAttribute("data-host-url", "${UMAMI_ORIGIN}");
+
+              if (viewTransitionsEnabled) {
+                script.setAttribute("data-astro-rerun", "true");
+              }
+
+              document.head.appendChild(script);
+            })();
+          `,
+                );
+            },
+        },
+    };
+};
+
 export default defineConfig({
     trailingSlash: "ignore",
     output: "static",
@@ -55,5 +92,5 @@ export default defineConfig({
         shikiConfig: { themes: { light: "vitesse-light", dark: "vitesse-dark" } },
     },
 
-    integrations: [mdx(), sitemap()],
+    integrations: [mdx(), sitemap(), umamiAnalytics()],
 });
