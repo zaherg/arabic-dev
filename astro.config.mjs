@@ -31,9 +31,9 @@ const externalLinks = {
             ctx.setProperty(node, "rel", "noopener noreferrer");
 
             const prev = node.properties.className;
-            const classes = Array.isArray(prev) ? prev : prev ? [String(prev)] : [];
-            if (!classes.includes("external")) classes.push("external");
-            ctx.setProperty(node, "className", classes);
+            const classes = new Set([].concat(prev ?? []).map(String));
+            classes.add("external");
+            ctx.setProperty(node, "className", [...classes]);
         },
     },
 };

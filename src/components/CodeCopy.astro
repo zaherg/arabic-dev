@@ -9,7 +9,7 @@ const icons = {
 };
 
 function paint(btn, kind, text) {
-    btn.innerHTML = `${icons[kind]}<span class="code-copy-label"><span>${text}</span></span>`;
+    btn.innerHTML = `${icons[kind]}<span>${text}</span>`;
     btn.setAttribute("aria-label", text);
 }
 

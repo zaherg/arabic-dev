@@ -3,40 +3,29 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-    --color-warm-bg: var(--c-bg);
-    --color-warm-text: var(--c-text);
-    --color-warm-secondary: var(--c-secondary);
-    --color-warm-accent: var(--c-accent);
-    --color-warm-code-bg: var(--c-code-bg);
-    --color-warm-note: var(--c-note);
-    --color-warm-warning: var(--c-warning);
-    --color-warm-border: var(--c-border);
+@theme {
+    --color-warm-bg: #fbf7f0;
+    --color-warm-text: #1a1714;
+    --color-warm-secondary: #6b5e53;
+    --color-warm-accent: #c75b39;
+    --color-warm-code-bg: #f0ebe3;
+    --color-warm-note: #f3efe8;
+    --color-warm-warning: #fff3e0;
+    --color-warm-border: #e8e0d5;
 
     --font-arabic: 'Thmanyah Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     --font-code: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
-:root {
-    --c-bg: #fbf7f0;
-    --c-text: #1a1714;
-    --c-secondary: #6b5e53;
-    --c-accent: #c75b39;
-    --c-code-bg: #f0ebe3;
-    --c-note: #f3efe8;
-    --c-warning: #fff3e0;
-    --c-border: #e8e0d5;
-}
-
 .dark {
-    --c-bg: #1b1917;
-    --c-text: #e8e1d5;
-    --c-secondary: #9e9487;
-    --c-accent: #d47a5a;
-    --c-code-bg: #252220;
-    --c-note: #242220;
-    --c-warning: #2c2418;
-    --c-border: #2d2a27;
+    --color-warm-bg: #1b1917;
+    --color-warm-text: #e8e1d5;
+    --color-warm-secondary: #9e9487;
+    --color-warm-accent: #d47a5a;
+    --color-warm-code-bg: #252220;
+    --color-warm-note: #242220;
+    --color-warm-warning: #2c2418;
+    --color-warm-border: #2d2a27;
 }
 
 @font-face {
@@ -74,18 +63,15 @@
     font-display: optional;
 }
 
-/* page chrome width: nav / main / footer share this */
 .shell {
     margin-inline: auto;
     max-width: 42rem;
-    /* max-w-2xl */
     padding-inline: 1rem;
 }
 
 @media (min-width: 1024px) {
     .shell {
         max-width: 56rem;
-        /* max-w-4xl */
     }
 }
 
@@ -95,13 +81,13 @@
     }
 
     ::selection {
-        background-color: var(--c-accent);
-        color: var(--c-bg);
+        background-color: var(--color-warm-accent);
+        color: var(--color-warm-bg);
     }
 
     body {
-        background-color: var(--c-bg);
-        color: var(--c-text);
+        background-color: var(--color-warm-bg);
+        color: var(--color-warm-text);
         font-family: var(--font-arabic);
         font-size: 16px;
         line-height: 1.8;
@@ -149,25 +135,24 @@
     }
 }
 
-/* prose skinning: warm palette via typography plugin variables */
 .prose {
-    --tw-prose-body: var(--c-text);
-    --tw-prose-headings: var(--c-text);
-    --tw-prose-lead: var(--c-secondary);
-    --tw-prose-links: var(--c-accent);
-    --tw-prose-bold: var(--c-text);
-    --tw-prose-counters: var(--c-secondary);
-    --tw-prose-bullets: var(--c-accent);
-    --tw-prose-hr: var(--c-border);
-    --tw-prose-quotes: var(--c-secondary);
-    --tw-prose-quote-borders: var(--c-accent);
-    --tw-prose-captions: var(--c-secondary);
-    --tw-prose-kbd: var(--c-text);
-    --tw-prose-code: var(--c-text);
-    --tw-prose-pre-code: var(--c-text);
-    --tw-prose-pre-bg: var(--c-code-bg);
-    --tw-prose-th-borders: var(--c-border);
-    --tw-prose-td-borders: var(--c-border);
+    --tw-prose-body: var(--color-warm-text);
+    --tw-prose-headings: var(--color-warm-text);
+    --tw-prose-lead: var(--color-warm-secondary);
+    --tw-prose-links: var(--color-warm-accent);
+    --tw-prose-bold: var(--color-warm-text);
+    --tw-prose-counters: var(--color-warm-secondary);
+    --tw-prose-bullets: var(--color-warm-accent);
+    --tw-prose-hr: var(--color-warm-border);
+    --tw-prose-quotes: var(--color-warm-secondary);
+    --tw-prose-quote-borders: var(--color-warm-accent);
+    --tw-prose-captions: var(--color-warm-secondary);
+    --tw-prose-kbd: var(--color-warm-text);
+    --tw-prose-code: var(--color-warm-text);
+    --tw-prose-pre-code: var(--color-warm-text);
+    --tw-prose-pre-bg: var(--color-warm-code-bg);
+    --tw-prose-th-borders: var(--color-warm-border);
+    --tw-prose-td-borders: var(--color-warm-border);
 
     max-width: none;
 }
@@ -188,7 +173,6 @@
     text-decoration: underline;
 }
 
-/* external link marker — also auto-added by markdown plugin */
 a.external::after {
     content: '';
     display: inline-block;
@@ -209,8 +193,8 @@ a.external::after {
 .prose blockquote,
 .callout {
     border: none;
-    border-inline-start: 4px solid var(--c-accent);
-    background-color: var(--c-note);
+    border-inline-start: 4px solid var(--color-warm-accent);
+    background-color: var(--color-warm-note);
     padding: 0.75rem 1rem;
     border-radius: 0.375rem;
 }
@@ -224,7 +208,6 @@ a.external::after {
     content: none;
 }
 
-/* callouts: tint over --c-bg; dark only flips fg/edge (bg follows --c-bg) */
 .callout {
     margin-block: 1.5rem;
 }
@@ -272,11 +255,10 @@ a.external::after {
     align-items: center;
     gap: 0.75rem;
     color: var(--callout-fg);
-    background-color: color-mix(in oklab, var(--callout-tint) 20%, var(--c-bg));
+    background-color: color-mix(in oklab, var(--callout-tint) 20%, var(--color-warm-bg));
     border-inline-start-color: color-mix(in oklab, var(--callout-edge) 55%, transparent);
 }
 
-/* icon after text in flex order → sits at inline-end (left in RTL) and reserves width */
 .callout.callout-warning::before,
 .callout.callout-note::before,
 .callout.callout-tip::before {
@@ -285,7 +267,7 @@ a.external::after {
     flex: 0 0 1.4rem;
     width: 1.4rem;
     height: 1.4rem;
-    margin-inline-end: 0.35rem; /* air between icon and box edge */
+    margin-inline-end: 0.35rem;
     background-color: currentColor;
     mask: var(--callout-icon) center / contain no-repeat;
     -webkit-mask: var(--callout-icon) center / contain no-repeat;
@@ -312,7 +294,7 @@ a.external::after {
     font-family: var(--font-code);
     font-size: 0.9em;
     font-weight: 400;
-    background-color: var(--c-code-bg);
+    background-color: var(--color-warm-code-bg);
     padding: 0.15em 0.35em;
     border-radius: 0.25rem;
 }
@@ -326,8 +308,8 @@ a.external::after {
     .prose pre {
         font-family: var(--font-code);
         font-size: 0.9em;
-        background-color: var(--c-code-bg);
-        border: 1px solid var(--c-border);
+        background-color: var(--color-warm-code-bg);
+        border: 1px solid var(--color-warm-border);
         border-radius: 0.5rem;
         direction: ltr;
         text-align: left;
@@ -340,30 +322,29 @@ a.external::after {
 
     .prose .code-block pre {
         margin-block: 0;
-        padding-top: 2.75rem; /* room for copy btn */
+        padding-top: 2.75rem;
     }
 
     .code-copy {
         position: absolute;
         top: 0.5rem;
-        right: 0.5rem; /* code blocks are LTR; grows left */
+        right: 0.5rem;
         z-index: 1;
         display: inline-flex;
-        flex-direction: row-reverse; /* icon pinned to the right edge */
+        flex-direction: row-reverse;
         align-items: center;
-        gap: 0;
+        gap: 0.45rem;
         min-height: 2.25rem;
         padding: 0.35rem 0.55rem;
         font-family: var(--font-arabic);
         font-size: 0.8125rem;
-        line-height: 1.6; /* Arabic glyphs need vertical room */
-        color: var(--c-secondary);
-        background-color: var(--c-bg);
-        border: 1px solid var(--c-border);
+        line-height: 1.6;
+        color: var(--color-warm-secondary);
+        background-color: var(--color-warm-bg);
+        border: 1px solid var(--color-warm-border);
         border-radius: 0.375rem;
         cursor: pointer;
         transition:
-            gap 0.2s ease,
             color 0.15s ease,
             border-color 0.15s ease;
     }
@@ -372,47 +353,21 @@ a.external::after {
         flex: 0 0 auto;
     }
 
-    /* expand without max-width guess (was clipping Arabic glyphs) */
-    .code-copy-label {
-        display: grid;
-        grid-template-columns: 0fr;
-        opacity: 0;
-        transition:
-            grid-template-columns 0.2s ease,
-            opacity 0.15s ease;
-    }
-
-    .code-copy-label > span {
-        min-width: 0;
-        overflow-x: hidden;
-        overflow-y: visible;
-        white-space: nowrap;
-    }
-
     .code-copy:hover,
     .code-copy:focus-visible,
     .code-copy.is-done {
-        gap: 0.45rem;
-        color: var(--c-text);
-        border-color: var(--c-accent);
-    }
-
-    .code-copy:hover .code-copy-label,
-    .code-copy:focus-visible .code-copy-label,
-    .code-copy.is-done .code-copy-label {
-        grid-template-columns: 1fr;
-        opacity: 1;
+        color: var(--color-warm-text);
+        border-color: var(--color-warm-accent);
     }
 
     .code-copy.is-done {
-        color: var(--c-accent);
+        color: var(--color-warm-accent);
     }
 }
 
-/* shiki dual theme: text via --shiki-*; bg forced over inline style */
 .astro-code {
     /* biome-ignore lint/complexity/noImportantStyles: shiki sets background-color via inline style */
-    background-color: var(--c-code-bg) !important;
+    background-color: var(--color-warm-code-bg) !important;
 }
 
 .astro-code,
