@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run check:all && npm run build && wrangler deploy",
     "preview": "astro preview",
     "preview:cf": "npm run build && wrangler dev",
     "types": "wrangler types",
@@ -17,6 +17,7 @@
     "format:check": "biome format",
     "lint": "biome lint",
     "check": "astro check",
+    "check:all": "npm run lint && npm run check && npm run lint",
     "fix": "biome check --fix",
     "fix:all": "npm run fix && npm run format"
   },

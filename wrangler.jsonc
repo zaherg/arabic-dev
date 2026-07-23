@@ -4,6 +4,9 @@
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-07-21",
   "compatibility_flags": ["nodejs_compat"],
+  "placement": { "mode": "smart" },
+  "cache": { "enabled": true },
+  "limits": { "cpu_ms": 30 },
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
   "observability": {
     "enabled": true,
