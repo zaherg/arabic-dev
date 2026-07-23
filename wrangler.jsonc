@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "arabic-dev-blog",
+  "name": "arabic-dev",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-07-21",
   "compatibility_flags": ["nodejs_compat"],
