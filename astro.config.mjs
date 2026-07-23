@@ -77,7 +77,7 @@ const umamiAnalytics = () => {
 
 export default defineConfig({
     trailingSlash: "ignore",
-    output: "static",
+    // output: "static",
     adapter: cloudflare(),
     site: "https://arabic.dev",
     compressHTML: true,
