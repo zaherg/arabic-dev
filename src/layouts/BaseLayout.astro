@@ -76,7 +76,10 @@ const year = formattedDate(new Date());
     <body>
         <nav class="shell flex items-center justify-between py-6">
             <a href="/" class="text-lg font-bold">{arabic_terms.title}</a>
-            <ThemeToggle />
+            <div class="flex items-center gap-4">
+                <a href="/contributions/" class="text-sm hover:text-warm-accent">شارك بمقال</a>
+                <ThemeToggle />
+            </div>
         </nav>
         <main class="shell pb-16">
             <slot />

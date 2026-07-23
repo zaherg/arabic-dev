@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from "astro:content";
+import { arabic_terms } from "@/constants";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const contributionPage = await getEntry("pages", "contributions");
+
+if (!contributionPage) {
+    throw new Error("Contribution guide content was not found.");
+}
+
+const { Content } = await render(contributionPage);
+---
+
+<BaseLayout title={arabic_terms.title} description={arabic_terms.description}>
+    <header class="mb-8">
+        <h1 class="text-3xl leading-snug font-bold">{contributionPage.data.title}</h1>
+    </header>
+    <article class="prose">
+        <Content />
+    </article>
+</BaseLayout>
