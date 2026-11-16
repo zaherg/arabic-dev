@@ -1,0 +1,129 @@
+---
+type CalloutType = "note" | "tip" | "warning" | "important";
+
+interface Props {
+    type?: CalloutType;
+    title?: string;
+    collapsible?: boolean;
+    expanded?: boolean;
+}
+
+const { type = "note", title, collapsible = false, expanded = false } = Astro.props;
+---
+
+<aside class={`callout callout-${type} c-callout`} data-collapsible={collapsible || undefined}>
+    {title && <p class="callout-title">{title}</p>}
+    <div class="c-callout-body">
+        <slot />
+    </div>
+    {collapsible && (
+        <button type="button" class="c-callout-toggle" aria-expanded={expanded ? "true" : "false"}>
+            <span class="c-callout-toggle-label">{expanded ? "عرض أقل" : "عرض المزيد"}</span>
+            <svg
+                class="c-callout-toggle-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </button>
+    )}
+</aside>
+
+<script>
+document.querySelectorAll<HTMLElement>(".c-callout[data-collapsible]").forEach((callout) => {
+    const body = callout.querySelector<HTMLElement>(".c-callout-body");
+    const toggle = callout.querySelector<HTMLButtonElement>(".c-callout-toggle");
+    if (!body || !toggle) return;
+
+    const label = toggle.querySelector(".c-callout-toggle-label");
+    const extras = Array.from(body.children).slice(1) as HTMLElement[];
+
+    const apply = (expanded: boolean) => {
+        extras.forEach((el) => {
+            el.hidden = !expanded;
+        });
+        toggle.setAttribute("aria-expanded", String(expanded));
+        if (label) {
+            label.textContent = expanded ? "عرض أقل" : "عرض المزيد";
+        }
+    };
+
+    apply(toggle.getAttribute("aria-expanded") === "true");
+
+    toggle.addEventListener("click", () => {
+        apply(toggle.getAttribute("aria-expanded") !== "true");
+    });
+});
+</script>
+
+<style>
+.c-callout {
+    padding-bottom: 0;
+}
+
+.c-callout-body > :first-child {
+    margin-top: 0;
+}
+
+.c-callout-body > :last-child {
+    margin-bottom: 0.5rem;
+}
+
+/* Collapsed rows hidden via [hidden] set by the script above;
+   [hidden] display:none is reinforced here in case of UA overrides. */
+.c-callout-body > [hidden] {
+    display: none;
+}
+
+.c-callout-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.25rem;
+    margin-inline: -0.875rem;
+    padding: 0.25rem 0.875rem;
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem;
+    color: inherit;
+    opacity: 0.75;
+    background: none;
+    cursor: pointer;
+    transition:
+        opacity 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.c-callout-toggle:hover,
+.c-callout-toggle:focus-visible {
+    opacity: 1;
+}
+
+.c-callout-toggle-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.c-callout-toggle[aria-expanded='true'] .c-callout-toggle-icon {
+    transform: rotate(180deg);
+}
+
+@media print {
+    .c-callout-toggle {
+        display: none;
+    }
+
+    .c-callout-body > [hidden] {
+        display: block;
+    }
+}
+</style>

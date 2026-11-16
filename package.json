@@ -1,0 +1,43 @@
+{
+  "name": "arabic-blog",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler types && astro dev",
+    "build": "wrangler types && astro build",
+    "deploy": "npm run check:all && npm run build && wrangler deploy",
+    "preview": "wrangler types && astro preview",
+    "preview:cf": "npm run build && wrangler dev",
+    "astro": "astro",
+    "design:lint": "npx --yes @google/design.md lint DESIGN.md",
+    "design:spec": "npx --yes @google/design.md spec",
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "lint": "biome lint",
+    "check": "astro check",
+    "check:all": "npm run lint && npm run check",
+    "new-article": "node scripts/new-article.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "fix": "biome check --fix",
+    "fix:all": "npm run fix && npm run format"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.5",
+    "@tailwindcss/typography": "^0.5.16",
+    "astro": "^7.4.12",
+    "mermaid": "^11.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.8",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/rss": "^4.0.19",
+    "@biomejs/biome": "^2.5.1",
+    "@tailwindcss/vite": "^4.2.2",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.112.0"
+  }
+}

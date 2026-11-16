@@ -1,0 +1,161 @@
+---
+import AtomLink from "@/components/AtomLink.astro";
+import BlueskyLink from "@/components/BlueskyLink.astro";
+import CodeCopy from "@/components/CodeCopy.astro";
+import RssLink from "@/components/RssLink.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import "@/styles/global.css";
+import { arabic_terms } from "@/constants";
+import { formattedDate } from "@/utils";
+
+interface Props {
+    title: string;
+    description?: string;
+    isPost?: boolean;
+}
+
+const { title, description, isPost = false } = Astro.props;
+const fullTitle = title === arabic_terms.title ? title : `${title} · ${arabic_terms.title}`;
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://arabic.dev";
+const canonical = new URL(Astro.url.pathname, site).toString();
+const image = new URL("/arabic-og.png", site).toString();
+---
+
+<!doctype html>
+<html dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{fullTitle}</title>
+        {description && <meta name="description" content={description} />}
+        <link rel="canonical" href={canonical}>
+        <meta property="og:title" content={fullTitle}>
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:type" content={isPost ? "article" : "website"}>
+        <meta property="og:locale" content="ar">
+        <meta property="og:url" content={canonical}>
+        <meta property="og:image" content={image}>
+        <meta property="og:image:width" content="1536">
+        <meta property="og:image:height" content="1024">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content={fullTitle}>
+        {description && <meta name="twitter:description" content={description} />}
+        <meta name="twitter:image" content={image}>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link
+            rel="preload"
+            href="/fonts/thmanyah-sans-400.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link
+            rel="preload"
+            href="/fonts/thmanyah-sans-500.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link
+            rel="preload"
+            href="/fonts/thmanyah-sans-700.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link
+            rel="preload"
+            href="/fonts/monaspace-neon-regular.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link
+            rel="preload"
+            href="/fonts/monaspace-neon-bold.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        >
+        <link rel="preconnect" href="https://um.nanosite.app">
+        <link rel="dns-prefetch" href="https://um.nanosite.app">
+        <link rel="alternate" type="application/rss+xml" title={arabic_terms.title} href="/rss.xml">
+        <link
+            rel="alternate"
+            type="application/atom+xml"
+            title={arabic_terms.title}
+            href="/atom.xml"
+        >
+        <script is:inline>
+        (() => {
+            var t = localStorage.getItem("theme");
+            if (t === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+        </script>
+        <slot name="head" />
+    </head>
+    <body>
+        {arabic_terms.beta && (
+            <div
+                id="beta-bar"
+                class="w-full bg-warm-accent/15 border-b border-warm-accent/35 text-warm-accent text-center text-xs py-3 px-4"
+            >
+                {arabic_terms.beta_note}
+            </div>
+        )}
+        <nav
+            class="shell flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:py-6"
+        >
+            <a href="/" class="w-fit whitespace-nowrap text-lg font-bold flex items-center gap-2">
+                {arabic_terms.title}
+            </a>
+            <div class="flex items-center justify-between gap-3 sm:justify-start sm:gap-4">
+                <a href="/about/" class="text-sm hover:text-warm-accent">عن المشروع</a>
+                <a href="/contributions/" class="text-sm hover:text-warm-accent">شارك بمقال</a>
+                <RssLink />
+                <AtomLink />
+                <ThemeToggle />
+            </div>
+        </nav>
+        <main class="shell pb-16">
+            <slot />
+        </main>
+        <footer
+            class="shell pb-8 text-sm text-warm-secondary flex flex-col gap-4 sm:flex-row sm:justify-between"
+        >
+            <div>
+                <p>{arabic_terms.description}</p>
+                <p>
+                    هذا الموقع مبني بواسطة
+                    <a
+                        href="https://astro.build"
+                        class="text-warm-text underline underline-offset-4"
+                        >Astro</a
+                    >
+                    من قبل
+                    <a href="https://zaher.dev" class="text-warm-text underline underline-offset-4"
+                        >زاهر غيبة</a
+                    >
+                </p>
+                <p>
+                    {arabic_terms.content_license}
+                    <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        rel="license"
+                        class="text-warm-text underline underline-offset-4"
+                        ><bdi>CC BY 4.0</bdi></a
+                    >
+                </p>
+            </div>
+            <p class="flex flex-wrap items-center gap-2">
+                <RssLink class="inline-flex" />
+                <AtomLink class="inline-flex" />
+                <BlueskyLink class="inline-flex" />
+                {arabic_terms.last_updated}: {formattedDate(new Date())}
+            </p>
+        </footer>
+        <CodeCopy />
+    </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import { arabic_terms } from "@/constants";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { type CollectionEntry, getCollection, render } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+    const pages = await getCollection("pages");
+    return pages.map((page: CollectionEntry<"pages">) => ({
+        params: { slug: page.id },
+        props: { page },
+        cacheKey: page.digest,
+    }));
+}
+
+const { page }: { page: CollectionEntry<"pages"> } = Astro.props;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={arabic_terms.title} description={arabic_terms.description}>
+    <header class="mb-8">
+        <h1 class="text-3xl leading-snug font-bold">{page.data.title}</h1>
+    </header>
+    <article class="prose">
+        <Content />
+    </article>
+</BaseLayout>

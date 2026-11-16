@@ -1,0 +1,54 @@
+name: اقتراح مقال
+description: اقترح موضوع مقال تريد كتابته قبل أن تبدأ.
+title: "[اقتراح مقال]: "
+labels: ["article-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً لرغبتك في المساهمة. يساعد هذا الاقتراح على التأكد من أن الموضوع مناسب للموقع وغير مكرر قبل أن تبدأ الكتابة.
+        راجع [إرشادات المساهمة](https://arabic.dev/contributions/) قبل الإرسال.
+  - type: input
+    id: title
+    attributes:
+      label: عنوان المقال المقترح
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: التصنيف
+      options:
+        - glossary (شرح مصطلح أو مفهوم تقني)
+        - tutorials (شرح عملي خطوة بخطوة)
+        - articles (مقال عام أو تجربة)
+        - tools (أدوات المطورين)
+        - تصنيف جديد (اشرحه في الملخص)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: ملخص المقال
+      description: ما المشكلة أو المفهوم الذي يشرحه المقال، ولمن تكتبه؟
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: العناوين الرئيسية المقترحة
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: المصادر التي تنوي الاعتماد عليها
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: التأكيد
+      options:
+        - label: سأكتب المقال بنفسي، وأوافق على نشره بموجب رخصة CC BY 4.0 عند قبوله.
+          required: true

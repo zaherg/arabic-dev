@@ -1,0 +1,46 @@
+---
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
+import { readingTime } from "@/utils";
+import { type CollectionEntry, getCollection, render } from "astro:content";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+    // Drafts get no page in production, matching the lists and feeds (sortedPosts).
+    const posts = await getCollection(
+        "posts",
+        ({ data }) => process.env.NODE_ENV !== "production" || !data.draft,
+    );
+    return posts.map((post: CollectionEntry<"posts">) => ({
+        params: { slug: post.id },
+        props: { post },
+        cacheKey: post.digest,
+    }));
+}
+
+const { post }: { post: CollectionEntry<"posts"> } = Astro.props;
+const { Content } = await render(post);
+
+const relatedPosts = post.id.startsWith("glossary/")
+    ? (await getCollection("posts"))
+          .filter((p) => p.id !== post.id && p.id.startsWith("glossary/") && !p.data.draft)
+          .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+          .map((p) => ({ title: p.data.title, href: `/posts/${p.id}/` }))
+    : [];
+---
+
+<ArticleLayout
+    title={post.data.title}
+    date={post.data.date}
+    author={post.data.author}
+    updated={post.data.updated}
+    imageAlt={post.data?.imageAlt}
+    imageUrl={post.data?.imageUrl}
+    categories={post.data.categories}
+    description={post.data.description}
+    readingTime={readingTime(post.body)}
+    faq={post.data.faq}
+    relatedPosts={relatedPosts}
+>
+    <Content />
+</ArticleLayout>

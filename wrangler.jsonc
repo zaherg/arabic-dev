@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "arabic-dev",
+  "compatibility_date": "2026-07-21",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false, "persist": false },
+    "traces": { "enabled": false, "persist": false }
+  },
+  "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }],
+  "preview_urls": true
+}

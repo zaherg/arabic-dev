@@ -1,0 +1,62 @@
+---
+import { arabic_terms } from "@/constants";
+import { formattedDate, readingTimeLabel } from "@/utils";
+
+interface Props {
+    title: string;
+    date: Date;
+    description?: string;
+    href: string;
+    readingMinutes?: number;
+    heading?: "h2" | "h3";
+}
+
+const { title, date, description, href, readingMinutes, heading: Heading = "h2" } = Astro.props;
+const formatted = formattedDate(date);
+const duration = readingTimeLabel(readingMinutes ?? 0);
+---
+
+<article class="article-preview border-b border-warm-border py-6 last:border-b-0">
+    <header class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <Heading class="article-title text-xl font-bold leading-relaxed">
+            <a href={href}><bdi>{title}</bdi></a>
+        </Heading>
+        <p
+            class="article-meta flex max-w-full flex-wrap gap-x-3 gap-y-1 text-sm text-warm-secondary"
+        >
+            <time class="whitespace-nowrap" datetime={date.toISOString()}>{formatted}</time>
+            {duration && (
+                <span class="whitespace-nowrap">
+                    {arabic_terms.reading_time}: {duration}
+                </span>
+            )}
+        </p>
+    </header>
+    {description && <p class="mt-2 text-warm-secondary">{description}</p>}
+</article>
+
+<style>
+.article-preview {
+    overflow-wrap: anywhere;
+}
+
+.article-title {
+    /* Let metadata wrap below before squeezing the title's reading space. */
+    flex: 1 1 20rem;
+    min-inline-size: 0;
+}
+
+a {
+    text-underline-offset: 0.25em;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-warm-text);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+</style>

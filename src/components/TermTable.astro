@@ -1,0 +1,220 @@
+---
+interface Term {
+    en: string;
+    ar: string;
+}
+
+interface Props {
+    terms: Term[];
+    title?: string;
+    previewCount?: number;
+}
+
+const { terms, title = "المصطلحات", previewCount = 3 } = Astro.props;
+const previewTerms = terms.slice(0, previewCount);
+const restTerms = terms.slice(previewCount);
+const hasMore = restTerms.length > 0;
+---
+
+<figure class="term-table" dir="rtl">
+    <figcaption>{title}</figcaption>
+    <div class="term-table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">العربية</th>
+                    <th scope="col" lang="en" dir="ltr">English</th>
+                </tr>
+            </thead>
+            <tbody>
+                {previewTerms.map((term) => (
+                    <tr>
+                        <td lang="ar">{term.ar}</td>
+                        <td lang="en" dir="ltr">
+                            {term.en}
+                        </td>
+                    </tr>
+                ))}
+                {hasMore &&
+                    restTerms.map((term) => (
+                        <tr class="term-table-extra" hidden>
+                            <td lang="ar">{term.ar}</td>
+                            <td lang="en" dir="ltr">
+                                {term.en}
+                            </td>
+                        </tr>
+                    ))}
+            </tbody>
+        </table>
+    </div>
+    {hasMore && (
+        <button type="button" class="term-table-toggle" aria-expanded="false">
+            <span class="term-table-toggle-label">عرض الكل ({terms.length} مصطلحاً)</span>
+            <svg
+                class="term-table-toggle-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </button>
+    )}
+</figure>
+
+<script>
+function initTermTables() {
+    document.querySelectorAll<HTMLButtonElement>(".term-table-toggle").forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+            const figure = toggle.closest(".term-table");
+            if (!figure) return;
+
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            const extras = figure.querySelectorAll<HTMLTableRowElement>(".term-table-extra");
+            const label = toggle.querySelector(".term-table-toggle-label");
+
+            extras.forEach((row) => {
+                row.hidden = expanded;
+            });
+
+            toggle.setAttribute("aria-expanded", String(!expanded));
+
+            if (label) {
+                const total = figure.querySelectorAll("tbody tr").length;
+                label.textContent = expanded ? `عرض الكل (${total} مصطلحاً)` : "عرض أقل";
+            }
+        });
+    });
+}
+
+initTermTables();
+document.addEventListener("astro:page-load", initTermTables);
+</script>
+
+<style>
+.term-table {
+    margin-block: 1.25rem;
+    border: 1px solid var(--color-warm-border);
+    border-radius: 0.5rem;
+    background-color: var(--color-warm-note);
+    overflow: hidden;
+}
+
+.term-table figcaption {
+    padding: 0.625rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-warm-text);
+    border-bottom: 1px solid var(--color-warm-border);
+}
+
+.term-table-scroll {
+    overflow-x: auto;
+}
+
+.term-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+}
+
+.term-table th,
+.term-table td {
+    padding: 0.5rem 1rem;
+    text-align: start;
+    vertical-align: baseline;
+    white-space: nowrap;
+}
+
+.term-table th {
+    font-weight: 700;
+    font-size: 0.8125rem;
+    color: var(--color-warm-secondary);
+    background-color: var(--color-warm-code-bg);
+    border-bottom: 1px solid var(--color-warm-border);
+}
+
+.term-table td {
+    border-bottom: 1px solid var(--color-warm-border);
+}
+
+.term-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.term-table td[lang='en'] {
+    font-family: var(--font-code);
+    font-size: 0.875rem;
+    color: var(--color-warm-secondary);
+}
+
+.term-table td[lang='ar'] {
+    font-weight: 500;
+}
+
+.term-table-extra[hidden] {
+    display: none;
+}
+
+.term-table-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-arabic);
+    font-size: 0.875rem;
+    color: var(--color-warm-secondary);
+    background-color: var(--color-warm-code-bg);
+    border: none;
+    border-top: 1px solid var(--color-warm-border);
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.term-table-toggle:hover,
+.term-table-toggle:focus-visible {
+    color: var(--color-warm-text);
+    background-color: var(--color-warm-border);
+}
+
+.term-table-toggle-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.term-table-toggle[aria-expanded='true'] .term-table-toggle-icon {
+    transform: rotate(180deg);
+}
+
+@media print {
+    .term-table {
+        border-color: #ccc;
+        background: #fff;
+    }
+
+    .term-table th,
+    .term-table td {
+        border-color: #ddd;
+    }
+
+    .term-table-toggle {
+        display: none;
+    }
+
+    .term-table-extra[hidden] {
+        display: table-row;
+    }
+}
+</style>

@@ -1,0 +1,31 @@
+name: تصحيح معلومة
+description: أبلغ عن خطأ في مقال منشور.
+title: "[تصحيح]: "
+labels: ["correction"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: رابط المقال
+      placeholder: https://arabic.dev/posts/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: ما الخطأ؟
+      description: انسخ الجملة أو المقطع الذي يحتوي الخطأ.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: التصحيح المقترح
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: المصدر الذي يدعم التصحيح
+    validations:
+      required: false

@@ -1,0 +1,130 @@
+---
+import ArticlePreview from "@/components/ArticlePreview.astro";
+import { arabic_terms } from "@/constants";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { readingTime, sortedPosts } from "@/utils";
+import { getCollection } from "astro:content";
+
+export const prerender = true;
+
+const posts = sortedPosts(await getCollection("posts"));
+// Editorial entry points, independent of publication date and resolved from visible posts only.
+const starterIds = ["glossary/what-is-api", "glossary/what-is-docker", "glossary/what-is-llm"];
+const starters = starterIds.flatMap((id) => posts.filter((post) => post.id === id));
+const recent = posts.filter((post) => !starterIds.includes(post.id)).slice(0, 6);
+---
+
+<BaseLayout title={arabic_terms.title} description={arabic_terms.description}>
+    <div class="home">
+        <header class="pt-5 pb-10 sm:pt-8 sm:pb-12">
+            <h1 class="text-3xl font-bold leading-relaxed sm:text-4xl">
+                شروحات تقنية بالعربية، من الفكرة إلى التطبيق.
+            </h1>
+            <p class="mt-4 text-warm-secondary">
+                في البرمجة والبنية التحتية وأدوات المطورين، مع أمثلة عملية وتوضيح لما يصلح لكل حالة.
+            </p>
+        </header>
+
+        {posts.length === 0 ? (
+            <section aria-labelledby="empty-heading" class="border-t border-warm-border py-8">
+                <h2 id="empty-heading" class="text-2xl font-bold">
+                    لا توجد مقالات بعد
+                </h2>
+                <p class="mt-3 text-warm-secondary">المحتوى قيد الإعداد، يرجى التحقق لاحقًا.</p>
+            </section>
+        ) : (
+            <>
+                {starters.length > 0 && (
+                    <section
+                        aria-labelledby="start-heading"
+                        class="border-t border-warm-border pt-8"
+                    >
+                        <h2 id="start-heading" class="text-2xl font-bold">
+                            ابدأ من هنا
+                        </h2>
+                        <p class="mt-2 text-warm-secondary">
+                            مفاهيم أساسية تساعدك على فهم ما تقرأه وتستخدمه.
+                        </p>
+                        {starters.map((post) => (
+                            <ArticlePreview
+                                heading="h3"
+                                title={post.data.title}
+                                date={post.data.date}
+                                description={post.data.description}
+                                readingMinutes={readingTime(post.body)}
+                                href={`/posts/${post.id}/`}
+                            />
+                        ))}
+                    </section>
+                )}
+                {recent.length > 0 && (
+                    <section
+                        aria-labelledby="recent-heading"
+                        class="mt-10 border-t border-warm-border pt-8"
+                    >
+                        <h2 id="recent-heading" class="text-2xl font-bold">
+                            أحدث المقالات
+                        </h2>
+                        {recent.map((post) => (
+                            <ArticlePreview
+                                heading="h3"
+                                title={post.data.title}
+                                date={post.data.date}
+                                description={post.data.description}
+                                readingMinutes={readingTime(post.body)}
+                                href={`/posts/${post.id}/`}
+                            />
+                        ))}
+                    </section>
+                )}
+                <p class="mt-5">
+                    <a class="home-link" href="/posts/">
+                        جميع المقالات
+                    </a>
+                </p>
+            </>
+        )}
+
+        <div class="mt-12 grid gap-8 border-t border-warm-border py-8 sm:grid-cols-2 sm:gap-12">
+            <section aria-labelledby="follow-heading">
+                <h2 id="follow-heading" class="text-xl font-bold">تابع الجديد</h2>
+                <p class="mt-2 text-warm-secondary">
+                    اقرأ المقالات كاملة في قارئ الخلاصات الذي تستخدمه.
+                </p>
+                <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                    <a class="home-link" href="/rss.xml">اشترك عبر RSS</a>
+                    <a class="home-link" href="/atom.xml">اشترك عبر Atom</a>
+                </div>
+            </section>
+            <section aria-labelledby="contribute-heading">
+                <h2 id="contribute-heading" class="text-xl font-bold">شارك بما تعرفه</h2>
+                <p class="mt-2 text-warm-secondary">
+                    اقترح تصحيحاً أو أضف مقالاً عبر طلب سحب على GitHub.
+                </p>
+                <a class="home-link mt-2 inline-block" href="/contributions/">شارك بمقال</a>
+            </section>
+        </div>
+    </div>
+</BaseLayout>
+
+<style>
+.home {
+    overflow-wrap: anywhere;
+}
+
+.home-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-warm-accent);
+    text-underline-offset: 0.3em;
+}
+
+.home-link:hover {
+    text-decoration-color: currentColor;
+}
+
+.home-link:focus-visible {
+    outline: 2px solid var(--color-warm-text);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+</style>

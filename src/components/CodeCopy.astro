@@ -1,0 +1,78 @@
+---
+import { arabic_terms } from "@/constants";
+---
+
+<script
+    define:vars={{
+        label: arabic_terms.copy,
+        done: arabic_terms.copied,
+        expandLabel: arabic_terms.expand,
+        collapseLabel: arabic_terms.collapse,
+    }}
+    is:inline
+>
+const MAX_HEIGHT = 400;
+
+const icons = {
+    copy: '<svg class="code-copy-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    check: '<svg class="code-copy-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+};
+
+function paint(btn, kind, text) {
+    btn.innerHTML = `${icons[kind]}<span>${text}</span>`;
+    btn.setAttribute("aria-label", text);
+}
+
+const blocks = [];
+
+document.querySelectorAll("pre.astro-code, .prose pre:not(.mermaid)").forEach((pre) => {
+    if (!(pre instanceof HTMLElement) || pre.closest(".code-block")) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "code-block";
+    pre.replaceWith(wrap);
+    wrap.append(pre);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy";
+    paint(btn, "copy", label);
+
+    let resetTimer = 0;
+    btn.addEventListener("click", async () => {
+        const code = pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
+        await navigator.clipboard.writeText(code);
+        btn.classList.add("is-done");
+        paint(btn, "check", done);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+            btn.classList.remove("is-done");
+            paint(btn, "copy", label);
+        }, 1600);
+    });
+
+    wrap.append(btn);
+
+    blocks.push({ pre, wrap });
+});
+
+window.requestAnimationFrame(() => {
+    const collapsedBlocks = blocks.filter(({ pre }) => pre.scrollHeight > MAX_HEIGHT + 40);
+
+    collapsedBlocks.forEach(({ wrap }) => {
+        wrap.classList.add("is-collapsed");
+
+        const expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "code-expand";
+        expandBtn.textContent = expandLabel;
+
+        expandBtn.addEventListener("click", () => {
+            const collapsed = wrap.classList.toggle("is-collapsed");
+            expandBtn.textContent = collapsed ? expandLabel : collapseLabel;
+        });
+
+        wrap.append(expandBtn);
+    });
+});
+</script>
