@@ -47,8 +47,10 @@ Build and deployment commands are configured in the Worker's **Settings > Build*
 Each pushed branch of this repository gets a Preview at `https://<branch-name>.contribution.arabic.dev`, and Cloudflare posts the link on its pull request.
 The `contribution.arabic.dev` custom domain serves Preview traffic only, and `public/_headers` marks it `noindex`.
 Pull requests from forks are not known to trigger Preview Builds.
+Workers Builds does not delete Previews, so `.github/workflows/preview-cleanup.yml` deletes a branch's Preview when its pull request is merged or closed.
+It calls the Cloudflare API with the `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
-GitHub Actions runs repository checks through `.github/workflows/ci.yml` on pushes and pull requests to `main`, or through a manual run; it does not deploy.
+GitHub Actions runs repository checks through `.github/workflows/ci.yml` on pushes and pull requests to `main`, or through a manual run; it does not deploy or create Previews.
 IndexNow submission is no longer automatic; `scripts/autoindex.mjs` remains available to run manually with `INDEXNOW_KEY` after building.
 
 ## Contributing

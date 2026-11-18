@@ -1,0 +1,105 @@
+name: Delete PR Preview
+
+on:
+  pull_request:
+    types: [closed]
+
+# Read-only access to fetch wrangler.jsonc; the job writes nothing to GitHub.
+permissions:
+  contents: read
+
+jobs:
+  delete-preview:
+    name: Delete Worker Preview
+    # Workers Builds only builds branches of this repository. Fork PRs have no
+    # Preview, and GitHub does not pass them repository secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Only wrangler.jsonc from the reviewed default branch; nothing is executed from the PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: wrangler.jsonc
+          sparse-checkout-cone-mode: false
+
+      - name: Read the Worker name from wrangler.jsonc
+        id: worker
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from "node:fs";
+
+          // Converts JSONC to JSON: drops comments and trailing commas outside strings.
+          function jsoncToJson(text) {
+              let out = "";
+              for (let i = 0; i < text.length; i += 1) {
+                  const char = text[i];
+                  if (char === '"') {
+                      let end = i + 1;
+                      while (end < text.length && text[end] !== '"') end += text[end] === "\\" ? 2 : 1;
+                      out += text.slice(i, end + 1);
+                      i = end;
+                  } else if (char === "/" && text[i + 1] === "/") {
+                      while (i < text.length && text[i] !== "\n") i += 1;
+                      out += "\n";
+                  } else if (char === "/" && text[i + 1] === "*") {
+                      const end = text.indexOf("*/", i + 2);
+                      if (end === -1) throw new Error("unterminated block comment");
+                      i = end + 1;
+                  } else if (char === "," && /^\s*(?:\/\/[^\n]*\s*|\/\*[\s\S]*?\*\/\s*)*[}\]]/.test(text.slice(i + 1))) {
+                      // Trailing comma: the next token is a closing bracket.
+                  } else {
+                      out += char;
+                  }
+              }
+              return out;
+          }
+
+          const { name } = JSON.parse(jsoncToJson(readFileSync("wrangler.jsonc", "utf8")));
+          // Cloudflare Worker names: lowercase letters, digits, and dashes, at most 63 characters.
+          if (typeof name !== "string" || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name)) {
+              console.log(`::error::wrangler.jsonc has no valid Worker name: ${JSON.stringify(name)}`);
+              process.exit(1);
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `name=${name}\n`);
+          console.log(`Worker: ${name}`);
+          JS
+
+      - name: Delete the Preview for the PR branch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKER_NAME: ${{ steps.worker.outputs.name }}
+          # Workers Builds names each Preview after its branch.
+          PREVIEW_NAME: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+            echo "::error::The CLOUDFLARE_API_TOKEN repository secret is not set."
+            exit 1
+          fi
+          if [[ ! "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[0-9a-f]{32}$ ]]; then
+            echo "::error::The CLOUDFLARE_ACCOUNT_ID repository secret is missing or malformed."
+            exit 1
+          fi
+
+          preview="$(jq -rn --arg name "$PREVIEW_NAME" '$name | @uri')"
+          url="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/workers/${WORKER_NAME}/previews/${preview}"
+          body="$(mktemp)"
+
+          status="$(curl --silent --show-error --retry 3 --output "$body" --write-out '%{http_code}' \
+            --request DELETE --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "$url")"
+
+          if [[ "$status" == 200 ]] && jq -e '.success == true' "$body" >/dev/null; then
+            echo "Deleted Preview \"${PREVIEW_NAME}\"."
+          elif [[ "$status" == 404 ]] || jq -e 'any(.errors[]?; .code == 10025)' "$body" >/dev/null 2>&1; then
+            # 10025 is Cloudflare's "Preview not found"; a branch that never built has nothing to delete.
+            echo "No Preview named \"${PREVIEW_NAME}\"; nothing to delete."
+          else
+            errors="$(jq -c '.errors // empty' "$body" 2>/dev/null || head -c 500 "$body")"
+            echo "::error::Deleting Preview \"${PREVIEW_NAME}\" failed with HTTP ${status}: ${errors}"
+            exit 1
+          fi
