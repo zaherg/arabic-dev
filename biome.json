@@ -4,7 +4,14 @@
   "files": {
     "ignoreUnknown": false,
     "maxSize": 2097152,
-    "includes": ["**", "!**/.astro", "!**/dist", "!**/.wrangler", "!**/node_modules"]
+    "includes": [
+      "**",
+      "!!**/.agents",
+      "!**/.astro",
+      "!**/dist",
+      "!**/.wrangler",
+      "!**/node_modules"
+    ]
   },
   "formatter": {
     "enabled": true,
