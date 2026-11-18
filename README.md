@@ -41,7 +41,12 @@ npm run new-article -- <category> <slug>  # scaffold an article from the templat
 
 ## Deployment
 
-Pushes to `main` run `.github/workflows/main.yml`, which calls the CI workflow and then deploys to Cloudflare. The deploy job reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and optionally `INDEXNOW_KEY` for `scripts/autoindex.mjs`. `wrangler.jsonc` targets the `arabic.dev` custom domain.
+Cloudflare Workers Builds handles deployments through the connected GitHub repository, with Preview Builds enabled for non-production branches.
+Build and deployment commands are configured in the Worker's **Settings > Build** section in Cloudflare.
+`wrangler.jsonc` targets the `arabic.dev` custom domain and defines native Worker Preview settings.
+
+GitHub Actions runs repository checks through `.github/workflows/ci.yml` on pushes and pull requests to `main`, or through a manual run; it does not deploy.
+IndexNow submission is no longer automatic; `scripts/autoindex.mjs` remains available to run manually with `INDEXNOW_KEY` after building.
 
 ## Contributing
 
