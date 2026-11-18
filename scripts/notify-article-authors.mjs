@@ -3,11 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { parseGithubHandle } from "../src/github-handle.ts";
+
 export const MARKER = "<!-- article-author-notify -->";
 const CATEGORIES = ["articles", "glossary", "tools", "tutorials"];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-// Same rule as src/content.config.ts.
-const HANDLE_RE = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 const POSTS_PREFIX = "src/content/posts/";
 
 // Returns "<category>/<slug>" for any path inside an article folder, else null.
@@ -33,7 +33,7 @@ export function parseAuthorHandle(markdown) {
         const line = lines[index];
         if (!/^\s/.test(line)) return null;
         const match = line.match(/^\s+github:\s*["']?([^"'\s]+)["']?\s*$/);
-        if (match) return HANDLE_RE.test(match[1]) ? match[1] : null;
+        if (match) return parseGithubHandle(match[1]);
     }
     return null;
 }
