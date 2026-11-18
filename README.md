@@ -7,7 +7,7 @@ Arabic technical blog published at [arabic.dev](https://arabic.dev): articles an
 - Astro with MDX content collections
 - Tailwind CSS with `@tailwindcss/typography`
 - Mermaid diagrams rendered in the browser
-- Cloudflare Workers through `@astrojs/cloudflare` and Wrangler
+- Cloudflare Workers Static Assets, deployed from `dist/` with Wrangler
 - Biome for formatting and linting
 - Sitemap, RSS, Atom feeds, and generated Open Graph cards
 
@@ -19,10 +19,11 @@ Arabic technical blog published at [arabic.dev](https://arabic.dev): articles an
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev       # wrangler types, then astro dev
 npm run build     # wrangler types, then astro build
-npm run preview   # serve the local build
+npm run preview   # serve the existing build with Astro
+npm run preview:cf  # build and serve locally with Wrangler
 ```
 
 Articles live in `src/content/posts/<category>/<slug>/index.md` (or `.mdx`), with their images in the same folder. Site pages live in `src/content/pages/`. Shared strings are in `src/constants.ts`.
@@ -50,7 +51,7 @@ Run `npm run validate:content` before opening a pull request against `main`; CI 
 
 ## License
 
-- Code: MIT, see `LICENSE`.
-- Content: articles and their images in `src/content/posts/`, and pages in `src/content/pages/`, are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), see `LICENSE-CONTENT`.
+- Code: MIT, see [LICENSE.md](LICENSE.md).
+- Content: articles and their images in `src/content/posts/`, and pages in `src/content/pages/`, are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
   Each article's author keeps the copyright and is credited in the article byline.
 - Content published before 2026-11-16 was also released under MIT, and that grant still applies to copies obtained under it.
