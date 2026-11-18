@@ -1,9 +1,9 @@
+!.agents/skills/
+!.agents/TONE.md
 .astro/
 .wrangler/
-.agents/
 .idea/
 .zed/
-.opencode/
 .serena/
 .claude/
 .codegraph/
@@ -19,5 +19,3 @@ pnpm-debug.log*
 .env.production
 .DS_Store
 .dev.vars
-
-opencode.json
