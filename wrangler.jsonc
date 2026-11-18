@@ -9,5 +9,6 @@
     "traces": { "enabled": false, "persist": false }
   },
   "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }],
-  "preview_urls": true
+  "preview_urls": true,
+  "previews": {}
 }
