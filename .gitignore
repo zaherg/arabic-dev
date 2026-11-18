@@ -1,4 +1,6 @@
-!.agents/skills
+!.agents/
+.agents/*
+!.agents/skills/
 !.agents/TONE.md
 .astro/
 .wrangler/
