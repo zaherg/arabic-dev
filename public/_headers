@@ -1,2 +1,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare adds noindex only to workers.dev Preview URLs, not custom-domain ones.
+https://:preview.contribution.arabic.dev/*
+  X-Robots-Tag: noindex

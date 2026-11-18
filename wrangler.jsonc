@@ -8,7 +8,16 @@
     "logs": { "enabled": false, "invocation_logs": false, "persist": false },
     "traces": { "enabled": false, "persist": false }
   },
-  "routes": [{ "custom_domain": true, "pattern": "arabic.dev" }],
+  "routes": [
+    { "custom_domain": true, "pattern": "arabic.dev" },
+    // Preview traffic only: Worker Previews are served at <preview-name>.contribution.arabic.dev.
+    {
+      "custom_domain": true,
+      "pattern": "contribution.arabic.dev",
+      "previews_enabled": true,
+      "enabled": false
+    }
+  ],
   "preview_urls": true,
   "previews": {}
 }
