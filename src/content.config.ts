@@ -2,13 +2,15 @@ import { defineCollection } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// GitHub login rules: letters, digits, and single hyphens; no leading or
-// trailing hyphen; at most 39 characters.
+import { parseGithubHandle } from "./github-handle.ts";
+
 const githubHandle = z
     .string()
-    .regex(
-        /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/,
-        "author.github must be a GitHub username, without @ or a URL",
+    .transform(parseGithubHandle)
+    .pipe(
+        z.string({
+            error: "author.github must be a GitHub username or an HTTPS GitHub profile URL",
+        }),
     );
 
 const posts = defineCollection({

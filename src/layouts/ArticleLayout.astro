@@ -94,7 +94,21 @@ const faqPage =
     <header class="mb-8">
         <h1 class="text-3xl leading-snug font-bold">{title}</h1>
         <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-warm-secondary">
-            <span>{arabic_terms.byline} {author.name}</span>
+            <span>
+                {arabic_terms.byline}{" "}
+                <a
+                    href={authorLd.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-warm-accent hover:underline focus-visible:underline"
+                >
+                    <bdi>{author.name}</bdi>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3" />
+                    </svg>
+                    <span class="sr-only">(يفتح حساب GitHub في علامة تبويب جديدة)</span>
+                </a>
+            </span>
             <span aria-hidden="true">&dash;</span>
             <time datetime={date.toISOString()}>{formatted}</time>
             {mins && (
