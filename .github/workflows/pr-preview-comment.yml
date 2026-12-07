@@ -1,8 +1,8 @@
-name: Comment on draft PR previews
+name: Comment on PR previews
 
 on:
   pull_request_target:
-    types: [opened, reopened, synchronize, converted_to_draft]
+    types: [opened, reopened, synchronize]
 
 permissions:
   pull-requests: write
@@ -11,11 +11,10 @@ jobs:
   comment:
     # Cloudflare only builds Previews for non-production branches of this repository.
     if: >-
-      github.event.pull_request.draft &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.head.ref != github.event.repository.default_branch
     concurrency:
-      group: draft-preview-comment-${{ github.event.pull_request.number }}
+      group: pr-preview-comment-${{ github.event.pull_request.number }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,14 +35,14 @@ jobs:
           fi
 
           comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
-          marker='<!-- draft-preview-link -->'
+          marker='<!-- pr-preview-link -->'
           existing="$(gh api --paginate "$comments" --jq \
-            ".[] | select(.user.login == \"github-actions[bot]\" and (.body // \"\" | startswith(\"$marker\"))) | .id")"
+            ".[] | select(.user.login == \"github-actions[bot]\" and ((.body // \"\") | (startswith(\"$marker\") or startswith(\"<!-- draft-preview-link -->\")))) | .id")"
           [[ -z "$existing" ]] || exit 0
 
-          # A queued run or rerun may refer to a PR that is no longer an open draft.
-          is_draft="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.state == "open" and .draft')"
-          [[ "$is_draft" == true ]] || exit 0
+          # A queued run or rerun may refer to a PR that is no longer open.
+          is_open="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.state == "open"')"
+          [[ "$is_open" == true ]] || exit 0
 
           url="https://$preview.contribution.arabic.dev"
           body="$(printf '%s\n\nPreview: <%s>\n\nThe preview will be ready once the Cloudflare build succeeds.' "$marker" "$url")"

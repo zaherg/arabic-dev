@@ -45,7 +45,7 @@ Cloudflare Workers Builds handles deployments through the connected GitHub repos
 Build and deployment commands are configured in the Worker's **Settings > Build** section in Cloudflare.
 `wrangler.jsonc` targets the `arabic.dev` custom domain and defines native Worker Preview settings.
 Pushed non-production branches of this repository get a Preview at `https://<preview-name>.contribution.arabic.dev`, and Cloudflare posts the link on the pull request.
-For draft pull requests from this repository, `.github/workflows/draft-preview-comment.yml` posts the expected URL without waiting for the Cloudflare build.
+For pull requests from this repository, `.github/workflows/pr-preview-comment.yml` posts the expected URL without waiting for the Cloudflare build.
 The `contribution.arabic.dev` custom domain serves Preview traffic only, and `public/_headers` marks it `noindex`.
 Pull requests from forks are not known to trigger Preview Builds.
 Workers Builds does not delete Previews, so `.github/workflows/preview-cleanup.yml` deletes a branch's Preview when its pull request is merged or closed.
