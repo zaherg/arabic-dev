@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <title>نصيحة</title>
+  <path d="M12.3 21.8C12 20.1 11.1 19 9.9 17.6C8.6 16.1 8 14.5 8.2 12.5C8.5 8.6 11.8 5.9 15.9 5.9C20.2 5.9 23.6 9.1 23.6 13.2C23.6 15.1 22.8 16.6 21.7 17.9C20.6 19.2 19.9 20.2 19.6 21.8" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.2 21.9C14.7 21.7 17.2 21.7 19.7 21.9" stroke="black" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12.8 24.8C14.9 25 17.1 25 19.1 24.7" stroke="black" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.9 27.6C15.3 27.8 16.7 27.8 18 27.6" stroke="black" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.6 15.2C14.3 13.5 15.4 13.4 16 14.7C16.6 13.4 17.7 13.5 18.4 15.2" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 2.2V3.8" stroke="black" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M7.6 5.2L8.9 6.3" stroke="black" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M24.4 5.2L23.1 6.3" stroke="black" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M4.2 12.8H5.8" stroke="black" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M26.2 12.8H27.8" stroke="black" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
