@@ -183,14 +183,16 @@ const faqPage =
                 {relatedPosts.map((p) => (
                     <li>
                         <span
-                aria-hidden="true"
-                title={guest ? arabic_terms.guest_article : undefined}
-                class:list={[
-                    "ml-2 select-none",
-                    guest ? "text-warm-accent" : "text-warm-secondary/50",
-                ]}
-                >&raquo;</span
-            ><a href={p.href} class="text-warm-accent hover:underline">
+                            aria-hidden="true"
+                            title={guest ? arabic_terms.guest_article : undefined}
+                            class:list={[
+                                "ml-2 select-none",
+                                guest ? "text-warm-accent" : "text-warm-secondary/50",
+                            ]}
+                        >
+                            &raquo;
+                        </span>
+                        <a href={p.href} class="text-warm-accent hover:underline">
                             {p.title}
                         </a>
                     </li>
