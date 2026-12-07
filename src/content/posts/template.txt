@@ -6,6 +6,7 @@ author:
   name: "اسمك كما تريد أن يظهر للقراء"
   github: your-github-username
 categories: ["مصطلحات"]
+guest: true
 # احذف السطرين التاليين إن لم يكن للمقال صورة رئيسية باسم cover.png في مجلده
 imageUrl: './cover.png'
 imageAlt: "وصف الصورة لمن لا يستطيع رؤيتها"

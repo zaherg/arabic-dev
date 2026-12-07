@@ -9,13 +9,15 @@ export const arabic_terms = {
     minutes: "دقيقة",
     copy: "نسخ",
     byline: "بقلم",
+    guest_byline: "مساهمة من",
+    guest_article: "مساهمة ضيف",
+    guest_note_prefix: "هذا المقال مساهمة من",
+    guest_note_cta: "شاركنا أنت أيضاً بمقال",
     copied: "تم النسخ",
     expand: "عرض الكل",
     collapse: "طي",
     last_updated: "آخر تحديث",
     back_to_top: "العودة إلى الأعلى",
-    beta: "تجريبي",
-    beta_note: "هذا الموقع في نسخته التجريبية",
     content_license: "المحتوى منشور بموجب رخصة",
     newsletter: {
         // ponytail: empty until a provider is picked, CTA falls back to RSS

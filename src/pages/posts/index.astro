@@ -21,6 +21,7 @@ const posts = sortedPosts(await getCollection("posts"));
                     date={p.data.date}
                     description={p.data.description}
                     href={`/posts/${p.id}/`}
+                    guest={p.data.guest}
                 />
             ))}
         </section>

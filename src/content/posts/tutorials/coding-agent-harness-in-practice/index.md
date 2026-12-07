@@ -6,6 +6,7 @@ author:
   name: "عثمان عدي"
   github: OthmanAdi
 categories: ["البرمجة", "الذكاء الصنعي"]
+guest: true
 imageUrl: './cover.png'
 imageAlt: "في الجهة اليمنى يصل إلى النموذج اسم tickets.csv وحده، وفي اليسرى تظهر أسطر التذاكر بعد قراءة الملف."
 ---

@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
+import { codeBlockDirection } from "./src/code-direction.mjs";
 import { untrustedMarkdownForPosts } from "./src/markdown-safety.mjs";
 
 const UMAMI_WEBSITE_ID =
@@ -181,7 +182,10 @@ export default defineConfig({
             mdastPlugins: [untrustedMarkdownForPosts, callouts],
             hastPlugins: [externalLinks, mermaidBlocks],
         }),
-        shikiConfig: { themes: { light: "vitesse-light", dark: "vitesse-dark" } },
+        shikiConfig: {
+            themes: { light: "vitesse-light", dark: "vitesse-dark" },
+            transformers: [codeBlockDirection],
+        },
     },
 
     integrations: [

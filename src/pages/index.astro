@@ -53,6 +53,7 @@ const recent = posts.filter((post) => !starterIds.includes(post.id)).slice(0, 6)
                                 description={post.data.description}
                                 readingMinutes={readingTime(post.body)}
                                 href={`/posts/${post.id}/`}
+                                guest={post.data.guest}
                             />
                         ))}
                     </section>
@@ -73,6 +74,7 @@ const recent = posts.filter((post) => !starterIds.includes(post.id)).slice(0, 6)
                                 description={post.data.description}
                                 readingMinutes={readingTime(post.body)}
                                 href={`/posts/${post.id}/`}
+                                guest={post.data.guest}
                             />
                         ))}
                     </section>

@@ -114,7 +114,6 @@
     nav,
     footer,
     #theme-toggle,
-    #beta-bar,
     #back-to-top,
     .code-copy,
     .code-expand {
@@ -351,6 +350,16 @@ a.external::after {
         text-align: left;
     }
 
+    .prose pre[dir='rtl'] {
+        direction: rtl;
+        text-align: right;
+    }
+
+    .prose pre[dir='rtl'][data-language='text'],
+    .prose pre[dir='rtl'][data-language='plaintext'] {
+        font-family: var(--font-arabic);
+    }
+
     .prose .code-block {
         position: relative;
         margin-block: 1.25em;
@@ -397,6 +406,13 @@ a.external::after {
         /* biome-ignore lint/complexity/noImportantStyles: shiki injects inline color, print must override */
         margin: 2rem 0 !important;
         text-align: center;
+        overflow-x: auto;
+    }
+
+    .prose pre.mermaid svg {
+        display: block;
+        margin-inline: auto;
+        height: auto;
     }
 
     .code-copy {
@@ -421,6 +437,11 @@ a.external::after {
         transition:
             color 0.15s ease,
             border-color 0.15s ease;
+    }
+
+    .prose .code-block:has(pre[dir='rtl']) .code-copy {
+        right: auto;
+        left: 0.5rem;
     }
 
     .code-copy-icon {

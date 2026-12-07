@@ -9,9 +9,18 @@ interface Props {
     href: string;
     readingMinutes?: number;
     heading?: "h2" | "h3";
+    guest?: boolean;
 }
 
-const { title, date, description, href, readingMinutes, heading: Heading = "h2" } = Astro.props;
+const {
+    title,
+    date,
+    description,
+    href,
+    readingMinutes,
+    heading: Heading = "h2",
+    guest = false,
+} = Astro.props;
 const formatted = formattedDate(date);
 const duration = readingTimeLabel(readingMinutes ?? 0);
 ---
@@ -19,7 +28,18 @@ const duration = readingTimeLabel(readingMinutes ?? 0);
 <article class="article-preview border-b border-warm-border py-6 last:border-b-0">
     <header class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <Heading class="article-title text-xl font-bold leading-relaxed">
-            <a href={href}><bdi>{title}</bdi></a>
+            <span
+                aria-hidden="true"
+                title={guest ? arabic_terms.guest_article : undefined}
+                class:list={[
+                    "ml-2 select-none",
+                    guest ? "text-warm-accent" : "text-warm-secondary/50",
+                ]}
+                >&raquo;</span
+            ><a href={href}
+                ><bdi>{title}</bdi>
+                {guest && <span class="sr-only"> ({arabic_terms.guest_article})</span>}</a
+            >
         </Heading>
         <p
             class="article-meta flex max-w-full flex-wrap gap-x-3 gap-y-1 text-sm text-warm-secondary"
