@@ -95,13 +95,15 @@ const faqPage =
     )}
     <header class="mb-8">
         <h1 class="text-3xl leading-snug font-bold">{title}</h1>
-        <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-warm-secondary">
+        {description && <p class="mt-3 text-warm-secondary">{description}</p>}
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-sm text-warm-secondary">
             <span>
                 {guest ? arabic_terms.guest_byline : arabic_terms.byline}{" "}
                 <a
                     href={authorLd.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${author.name} (يفتح حساب GitHub في علامة تبويب جديدة)`}
                     class="inline-flex items-center gap-1 text-warm-accent hover:underline focus-visible:underline"
                 >
                     <bdi>{author.name}</bdi>
@@ -120,7 +122,6 @@ const faqPage =
                             d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"
                         />
                     </svg>
-                    <span class="sr-only">(يفتح حساب GitHub في علامة تبويب جديدة)</span>
                 </a>
             </span>
             <span aria-hidden="true">&dash;</span>
