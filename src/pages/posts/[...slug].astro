@@ -26,6 +26,7 @@ const relatedPosts = post.id.startsWith("glossary/")
           .filter((p) => p.id !== post.id && p.id.startsWith("glossary/") && !p.data.draft)
           .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
           .map((p) => ({ title: p.data.title, href: `/posts/${p.id}/` }))
+          .slice(0, 3)
     : [];
 ---
 
@@ -41,6 +42,7 @@ const relatedPosts = post.id.startsWith("glossary/")
     readingTime={readingTime(post.body)}
     faq={post.data.faq}
     relatedPosts={relatedPosts}
+    guest={post.data.guest}
 >
     <Content />
 </ArticleLayout>

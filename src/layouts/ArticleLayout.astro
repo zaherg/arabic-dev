@@ -27,6 +27,7 @@ interface Props {
     faq?: { question: string; answer: string }[];
     relatedPosts?: RelatedPost[];
     isPost?: boolean;
+    guest?: boolean;
 }
 
 const {
@@ -43,11 +44,12 @@ const {
     faq,
     relatedPosts = [],
     isPost = true,
+    guest = false,
 } = Astro.props;
 const formatted = formattedDate(date);
 const mins = readingTimeLabel(readingTime);
 const pill =
-    "rounded-full border border-warm-border bg-warm-note px-2.5 pt-0.5 pb-1.5 text-xs text-warm-secondary";
+    "whitespace-nowrap rounded-full border border-warm-border bg-warm-note px-2.5 pt-0.5 pb-1.5 text-xs text-warm-secondary";
 
 const authorLd = {
     "@type": "Person",
@@ -95,7 +97,7 @@ const faqPage =
         <h1 class="text-3xl leading-snug font-bold">{title}</h1>
         <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-warm-secondary">
             <span>
-                {arabic_terms.byline}{" "}
+                {guest ? arabic_terms.guest_byline : arabic_terms.byline}{" "}
                 <a
                     href={authorLd.url}
                     target="_blank"
@@ -128,8 +130,14 @@ const faqPage =
                     &dash; {arabic_terms.reading_time} {mins}
                 </span>
             )}
-            {categories.map((c) => <span class={pill}>{c}</span>)}
         </div>
+        {categories.length > 0 && (
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+                {categories.map((c) => (
+                    <span class={pill}>{c}</span>
+                ))}
+            </div>
+        )}
     </header>
     <article class="prose">
         {imageUrl && (
@@ -146,6 +154,27 @@ const faqPage =
         )}
         <slot />
     </article>
+    {guest && (
+        <aside class="mt-10 rounded-md border border-warm-border bg-warm-note px-4 py-3 text-sm text-warm-secondary">
+            {arabic_terms.guest_note_prefix}{" "}
+            <a
+                href={authorLd.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-warm-text hover:underline focus-visible:underline"
+            >
+                <bdi>{author.name}</bdi>
+            </a>
+            .{" "}
+            <a
+                href="/contributions/"
+                class="text-warm-accent hover:underline focus-visible:underline"
+            >
+                {arabic_terms.guest_note_cta}
+            </a>
+            .
+        </aside>
+    )}
     <NewsletterCta />
     {relatedPosts.length > 0 && (
         <section class="mt-12 border-t border-warm-border pt-6">
@@ -153,6 +182,16 @@ const faqPage =
             <ul class="space-y-2">
                 {relatedPosts.map((p) => (
                     <li>
+                        <span
+                            aria-hidden="true"
+                            title={guest ? arabic_terms.guest_article : undefined}
+                            class:list={[
+                                "ml-2 select-none",
+                                guest ? "text-warm-accent" : "text-warm-secondary/50",
+                            ]}
+                        >
+                            &raquo;
+                        </span>
                         <a href={p.href} class="text-warm-accent hover:underline">
                             {p.title}
                         </a>

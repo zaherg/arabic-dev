@@ -24,7 +24,11 @@ const posts = defineCollection({
                 name: z.string().trim().min(1),
                 github: githubHandle,
             }),
-            categories: z.array(z.string()).default([]),
+            categories: z
+                .array(z.string().trim().min(1))
+                .max(5, { error: "categories accepts at most 5 items" })
+                .default([]),
+            guest: z.boolean().default(false),
             draft: z.boolean().default(false),
             imageUrl: image().optional(),
             imageAlt: z.string().optional(),

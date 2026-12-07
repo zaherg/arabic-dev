@@ -41,7 +41,9 @@ const image = new URL("/arabic-og.png", site).toString();
         <meta name="twitter:title" content={fullTitle}>
         {description && <meta name="twitter:description" content={description} />}
         <meta name="twitter:image" content={image}>
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link
             rel="preload"
             href="/fonts/thmanyah-sans-400.woff2"
@@ -97,25 +99,23 @@ const image = new URL("/arabic-og.png", site).toString();
         <slot name="head" />
     </head>
     <body>
-        {arabic_terms.beta && (
-            <div
-                id="beta-bar"
-                class="w-full bg-warm-accent/15 border-b border-warm-accent/35 text-warm-accent text-center text-xs py-3 px-4"
-            >
-                {arabic_terms.beta_note}
-            </div>
-        )}
         <nav
             class="shell flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:py-6"
         >
             <a href="/" class="w-fit whitespace-nowrap text-lg font-bold flex items-center gap-2">
+                <img
+                    src="/favicon.svg"
+                    alt=""
+                    width="28"
+                    height="28"
+                    aria-hidden="true"
+                    class="size-7 shrink-0"
+                >
                 {arabic_terms.title}
             </a>
             <div class="flex items-center justify-between gap-3 sm:justify-start sm:gap-4">
                 <a href="/about/" class="text-sm hover:text-warm-accent">عن المشروع</a>
                 <a href="/contributions/" class="text-sm hover:text-warm-accent">شارك بمقال</a>
-                <RssLink />
-                <AtomLink />
                 <ThemeToggle />
             </div>
         </nav>
