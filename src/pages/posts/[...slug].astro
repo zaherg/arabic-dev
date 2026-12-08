@@ -27,6 +27,7 @@ const allPosts = await getCollection("posts");
 const toCandidate = (entry: CollectionEntry<"posts">) => ({
     id: entry.id,
     title: entry.data.title,
+    description: entry.data.description,
     date: entry.data.date,
     categories: entry.data.categories,
     draft: entry.data.draft,

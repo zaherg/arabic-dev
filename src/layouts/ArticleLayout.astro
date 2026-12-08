@@ -6,13 +6,8 @@ import BackToTop from "@/components/BackToTop.astro";
 import NewsletterCta from "@/components/NewsletterCta.astro";
 import { arabic_terms, organizationLd, type PostSection, post_sections } from "@/constants";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { RelatedPostLink } from "@/related-posts";
 import { formattedDate, jsonLd, readingTimeLabel } from "@/utils";
-
-interface RelatedPost {
-    title: string;
-    href: string;
-    guest?: boolean;
-}
 
 interface Props {
     title: string;
@@ -26,7 +21,7 @@ interface Props {
     imageAlt?: string;
     updated?: Date;
     faq?: { question: string; answer: string }[];
-    relatedPosts?: RelatedPost[];
+    relatedPosts?: RelatedPostLink[];
     section?: PostSection;
     isPost?: boolean;
     guest?: boolean;
@@ -265,23 +260,36 @@ const faqPage =
     <NewsletterCta />
     {relatedPosts.length > 0 && (
         <section class="mt-12 border-t border-warm-border pt-6">
-            <h2 class="mb-4 text-xl font-bold">{arabic_terms.related_articles}</h2>
-            <ul class="space-y-2">
+            <h2 class="mb-5 text-xl font-bold">{arabic_terms.related_articles}</h2>
+            <ul class="space-y-5">
                 {relatedPosts.map((p) => (
-                    <li>
+                    <li class="flex items-baseline gap-2">
                         <span
                             aria-hidden="true"
                             title={p.guest ? arabic_terms.guest_article : undefined}
                             class:list={[
-                                "ml-2 select-none",
+                                "shrink-0 select-none",
                                 p.guest ? "text-warm-accent" : "text-warm-secondary/50",
                             ]}
                         >
                             &raquo;
                         </span>
-                        <a href={p.href} class="text-warm-accent hover:underline">
-                            {p.title}
-                        </a>
+                        <div class="min-w-0">
+                            <a
+                                href={p.href}
+                                class="font-medium text-warm-accent hover:underline focus-visible:underline"
+                            >
+                                <bdi>{p.title}</bdi>
+                                {p.guest && (
+                                    <span class="sr-only"> ({arabic_terms.guest_article})</span>
+                                )}
+                            </a>
+                            {p.description && (
+                                <p class="mt-1 line-clamp-2 text-sm text-warm-secondary">
+                                    {p.description}
+                                </p>
+                            )}
+                        </div>
                     </li>
                 ))}
             </ul>

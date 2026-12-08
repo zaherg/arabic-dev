@@ -40,6 +40,7 @@ test("pickRelatedPosts ranks by shared categories across sections and preserves 
         makePost({
             id: "glossary/what-is-an-agent-harness",
             title: "Agent Harness",
+            description: "  بيئة تشغيل الوكيل  ",
             date: new Date("2026-12-06"),
             categories: ["مصطلحات", "الذكاء الصنعي"],
             guest: false,
@@ -47,6 +48,7 @@ test("pickRelatedPosts ranks by shared categories across sections and preserves 
         makePost({
             id: "tutorials/building-wp-plugin-for-ai-consumption",
             title: "WP AI Plugin",
+            description: "   ",
             date: new Date("2026-07-24"),
             categories: ["وردبريس", "الذكاء الصنعي"],
             guest: false,
@@ -54,6 +56,7 @@ test("pickRelatedPosts ranks by shared categories across sections and preserves 
         makePost({
             id: "articles/ai-coding",
             title: "AI Coding",
+            description: "مقال عملي حول البرمجة بمساعدة النماذج.",
             date: new Date("2026-09-01"),
             categories: ["البرمجة", "الذكاء الصنعي"],
             guest: true,
@@ -69,7 +72,12 @@ test("pickRelatedPosts ranks by shared categories across sections and preserves 
 
     const related = pickRelatedPosts(current, candidates, 3);
     assert.deepEqual(related, [
-        { title: "AI Coding", href: "/posts/articles/ai-coding/", guest: true },
+        {
+            title: "AI Coding",
+            description: "مقال عملي حول البرمجة بمساعدة النماذج.",
+            href: "/posts/articles/ai-coding/",
+            guest: true,
+        },
         {
             title: "WP AI Plugin",
             href: "/posts/tutorials/building-wp-plugin-for-ai-consumption/",
@@ -77,6 +85,7 @@ test("pickRelatedPosts ranks by shared categories across sections and preserves 
         },
         {
             title: "Agent Harness",
+            description: "بيئة تشغيل الوكيل",
             href: "/posts/glossary/what-is-an-agent-harness/",
             guest: false,
         },

@@ -1,6 +1,7 @@
 export interface RelatedCandidate {
     id: string;
     title: string;
+    description?: string;
     date: Date;
     categories: string[];
     draft?: boolean;
@@ -9,6 +10,7 @@ export interface RelatedCandidate {
 
 export interface RelatedPostLink {
     title: string;
+    description?: string;
     href: string;
     guest: boolean;
 }
@@ -59,9 +61,13 @@ export function pickRelatedPosts(
                 a.post.id.localeCompare(b.post.id),
         )
         .slice(0, limit)
-        .map(({ post }) => ({
-            title: post.title,
-            href: `/posts/${post.id}/`,
-            guest: Boolean(post.guest),
-        }));
+        .map(({ post }) => {
+            const description = post.description?.trim();
+            return {
+                title: post.title,
+                ...(description ? { description } : {}),
+                href: `/posts/${post.id}/`,
+                guest: Boolean(post.guest),
+            };
+        });
 }
