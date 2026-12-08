@@ -221,6 +221,21 @@ const faqPage =
         )}
         <slot />
     </article>
+    {faqItems.length >= 2 && (
+        <section class="mt-12 border-t border-warm-border pt-6" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="mb-4 text-xl font-bold">
+                {arabic_terms.faq_heading}
+            </h2>
+            <div class="divide-y divide-warm-border">
+                {faqItems.map((item) => (
+                    <div class="py-4 first:pt-0 last:pb-0">
+                        <h3 class="text-base font-bold text-warm-text">{item.question}</h3>
+                        <p class="mt-1.5 text-warm-secondary">{item.answer}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+    )}
     {guest && (
         <aside class="mt-10 rounded-md border border-warm-border bg-warm-note px-4 py-3 text-sm text-warm-secondary">
             {arabic_terms.guest_note_prefix}{" "}

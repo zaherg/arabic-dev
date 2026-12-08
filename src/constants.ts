@@ -32,6 +32,7 @@ export const arabic_terms = {
     },
     reading_time: "مدة قراءة المقال",
     related_articles: "مقالات ذات صلة",
+    faq_heading: "الأسئلة الشائعة",
 };
 
 export const post_sections = {

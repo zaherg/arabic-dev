@@ -204,7 +204,7 @@ export default defineConfig({
     build: {
         inlineStylesheets: "always",
     },
-    trailingSlash: "ignore",
+    trailingSlash: "always",
     site: "https://arabic.dev",
     compressHTML: true,
     vite: {

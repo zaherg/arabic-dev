@@ -18,7 +18,7 @@ const { page }: { page: CollectionEntry<"pages"> } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<BaseLayout title={arabic_terms.title} description={arabic_terms.description}>
+<BaseLayout title={page.data.title} description={page.data.description ?? arabic_terms.description}>
     <header class="mb-8">
         <h1 class="text-3xl leading-snug font-bold">{page.data.title}</h1>
     </header>
