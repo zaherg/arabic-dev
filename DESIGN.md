@@ -78,10 +78,10 @@ Links render in the accent color with no underline by default. On hover, a singl
 - **Purpose:** Metadata labels in article headers; purely informational, not interactive
 
 ### Blockquotes & Callouts
-- **Border:** 4px solid accent bar on the inline-start edge (right side in RTL)
+- **Border:** Uniform 1px hairline border (`warm-border` for blockquotes/neutral callouts, subtle tinted 1px border for semantic callouts); no thick single-side accent stripe
 - **Fill:** Soft parchment / deep slate-brown background
 - **Shape:** Subtly rounded corners (6px radius)
-- **Callout types:** `note` and `tip` use the same styling; `warning` swaps the background to pale amber / smoldered ochre while keeping the accent border. Callout titles render bold.
+- **Callout types:** Semantic callouts (`note`, `tip`, `warning`, `important`) use a subtle semantic background tint, uniform 1px tinted border, and a hand-drawn icon. Callout titles render bold.
 
 ### Inline Code
 - **Font:** Monaspace Neon, 0.9em relative size
@@ -141,7 +141,7 @@ Every page sets `<html dir="rtl" lang="ar">`. All spacing uses logical propertie
 - **Dividers:** Hairline borders (1px solid), no radius
 
 ### Depth & Elevation
-Flat by design. No box shadows, no cards, no elevation. Content is grouped with borders and negative space, not layered surfaces. A blockquote is a border-left and a tinted background, not a raised card. This keeps the page fast, calm, and easy to scan.
+Flat by design. No box shadows, no cards, no elevation. Content is grouped with borders and negative space, not layered surfaces. A blockquote is a 1px hairline border and a tinted background, not a raised card. This keeps the page fast, calm, and easy to scan.
 
 ### Theme Transition
 The background and text colors transition over 0.3s ease when toggling between light and dark mode. This provides a smooth fade rather than an abrupt flash. The blocking head script prevents a flash of wrong theme on load.

@@ -4,9 +4,9 @@ import { arabic_terms } from "@/constants";
 const newsLetter = arabic_terms.newsletter;
 ---
 
-<aside class="callout mt-12">
-    <strong class="mb-1 block font-bold">{newsLetter.title}</strong>
-    <p class="mb-3 text-sm">{newsLetter.note}</p>
+<aside class="mt-12 border-t border-warm-border pt-6">
+    {newsLetter.title && <strong class="mb-2 block font-bold">{newsLetter.title}</strong>}
+    <p class="mb-3 text-sm text-warm-secondary">{newsLetter.note}</p>
     {newsLetter.action ? (
         <form action={newsLetter.action} method="post" class="flex gap-2">
             <input

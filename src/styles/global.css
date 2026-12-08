@@ -127,7 +127,7 @@
         mask-image: none;
     }
 
-    .prose pre,
+    .prose pre:not(.mermaid),
     .prose :where(code):not(:where(pre code)) {
         background: #f5f5f5;
         border: 1px solid #ccc;
@@ -220,8 +220,7 @@ a.external::after {
 
 .prose blockquote,
 .callout {
-    border: none;
-    border-inline-start: 4px solid var(--color-warm-accent);
+    border: 1px solid var(--color-warm-border);
     background-color: var(--color-warm-note);
     padding: 0.5rem 0.875rem;
     border-radius: 0.375rem;
@@ -297,7 +296,7 @@ a.external::after {
     padding-left: 3.75rem;
     color: var(--callout-fg);
     background-color: color-mix(in oklab, var(--callout-tint) 20%, var(--color-warm-bg));
-    border-inline-start-color: color-mix(in oklab, var(--callout-edge) 55%, transparent);
+    border-color: color-mix(in oklab, var(--callout-edge) 30%, transparent);
 }
 
 .callout.callout-warning::before,
@@ -422,19 +421,6 @@ a.external::after {
         border-color: var(--color-warm-accent);
     }
 
-    .prose pre.mermaid {
-        /* biome-ignore lint/complexity/noImportantStyles: shiki injects inline color, print must override */
-        margin: 2rem 0 !important;
-        text-align: center;
-        overflow-x: auto;
-    }
-
-    .prose pre.mermaid svg {
-        display: block;
-        margin-inline: auto;
-        height: auto;
-    }
-
     .code-copy {
         position: absolute;
         top: 0.5rem;
@@ -515,6 +501,22 @@ a.external::after {
     #back-to-top:focus-visible {
         opacity: 0.85;
     }
+}
+
+.prose pre.mermaid {
+    margin: 2rem 0;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.prose pre.mermaid svg {
+    display: block;
+    margin-inline: auto;
+    height: auto;
 }
 
 .astro-code {
