@@ -25,14 +25,15 @@ export const arabic_terms = {
         // ponytail: empty until a provider is picked, CTA falls back to RSS + Bluesky
         action: "",
         title: "تابع المقالات الجديدة",
-        note: "اقرأ المقالات كاملةً فور نشرها في قارئ الخلاصات أو عبر Bluesky.",
+        note: "اقرأ المقالات كاملةً فور نشرها في قارئ الخلاصات.",
         placeholder: "بريدك الإلكتروني",
         button: "اشترك",
         rss: "نسخ رابط RSS",
+        atom: "نسخ رابط ATOM",
     },
     contribute_cta: {
         title: "ساهم أو اقترح تصحيحاً",
-        note: "وجدت تفصيلاً ناقصاً أو لديك موضوع تقني يستحق الشرح؟ المشروع مفتوح لمساهمات المطورين عبر GitHub.",
+        note: "وجدت تفصيلاً ناقصاً أو لديك موضوع تقني يستحق الشرح؟",
         primary: "شارك بمقال",
         secondary: "اقترح موضوعاً أو تصحيحاً",
         issues_url: "https://github.com/zaherg/arabic-dev/issues/new/choose",

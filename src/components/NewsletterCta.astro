@@ -5,6 +5,7 @@ const newsLetter = arabic_terms.newsletter;
 const contribute = arabic_terms.contribute_cta;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? SITE_URL;
 const rssUrl = `${site}/rss.xml`;
+const atomUrl = `${site}/atom.xml`;
 ---
 
 <aside class="mt-12 border-t border-warm-border pt-7">
@@ -78,20 +79,30 @@ const rssUrl = `${site}/rss.xml`;
                         </svg>
                         <span data-copy-rss-text>{newsLetter.rss}</span>
                     </button>
-                    <a
-                        href="https://bsky.app/profile/arabic.dev"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-sm text-warm-accent underline underline-offset-4 hover:decoration-current"
+                    <button
+                        type="button"
+                        data-copy-rss={atomUrl}
+                        data-copy-label={newsLetter.atom}
+                        data-copied-label={arabic_terms.copied}
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-warm-border bg-warm-note px-3.5 py-2 text-sm text-warm-text transition-colors hover:border-warm-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-text data-[copied=true]:border-warm-accent data-[copied=true]:text-warm-accent"
                     >
-                        <bdi>Bluesky</bdi>
-                    </a>
-                    <a
-                        href="/atom.xml"
-                        class="text-sm text-warm-secondary underline underline-offset-4 hover:text-warm-text"
-                    >
-                        <bdi>Atom</bdi>
-                    </a>
+                        <svg
+                            class="h-5 w-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <title>Atom</title>
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"></path>
+                            <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"></path>
+                        </svg>
+                        <span data-copy-rss-text>{newsLetter.atom}</span>
+                    </button>
                 </div>
             )}
         </div>
