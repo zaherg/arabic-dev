@@ -37,7 +37,7 @@ const hasMore = restTerms.length > 0;
                 ))}
                 {hasMore &&
                     restTerms.map((term) => (
-                        <tr class="term-table-extra" hidden>
+                        <tr class="term-table-extra">
                             <td lang="ar">{term.ar}</td>
                             <td lang="en" dir="ltr">
                                 {term.en}
@@ -48,7 +48,7 @@ const hasMore = restTerms.length > 0;
         </table>
     </div>
     {hasMore && (
-        <button type="button" class="term-table-toggle" aria-expanded="false">
+        <button type="button" class="term-table-toggle" aria-expanded="true" hidden>
             <span class="term-table-toggle-label">عرض الكل ({terms.length} مصطلحاً)</span>
             <svg
                 class="term-table-toggle-icon"
@@ -70,25 +70,33 @@ const hasMore = restTerms.length > 0;
 
 <script>
 function initTermTables() {
-    document.querySelectorAll<HTMLButtonElement>(".term-table-toggle").forEach((toggle) => {
-        toggle.addEventListener("click", () => {
-            const figure = toggle.closest(".term-table");
-            if (!figure) return;
+    document.querySelectorAll<HTMLElement>(".term-table").forEach((figure) => {
+        if (figure.dataset.termTableInit === "true") return;
+        const toggle = figure.querySelector<HTMLButtonElement>(".term-table-toggle");
+        const extras = figure.querySelectorAll<HTMLTableRowElement>(".term-table-extra");
+        if (!toggle || extras.length === 0) return;
 
-            const expanded = toggle.getAttribute("aria-expanded") === "true";
-            const extras = figure.querySelectorAll<HTMLTableRowElement>(".term-table-extra");
-            const label = toggle.querySelector(".term-table-toggle-label");
+        figure.dataset.termTableInit = "true";
+        const label = toggle.querySelector(".term-table-toggle-label");
+        const total = figure.querySelectorAll("tbody tr").length;
 
+        const apply = (expanded: boolean) => {
             extras.forEach((row) => {
-                row.hidden = expanded;
+                row.hidden = !expanded;
             });
-
-            toggle.setAttribute("aria-expanded", String(!expanded));
-
+            toggle.setAttribute("aria-expanded", String(expanded));
             if (label) {
-                const total = figure.querySelectorAll("tbody tr").length;
-                label.textContent = expanded ? `عرض الكل (${total} مصطلحاً)` : "عرض أقل";
+                label.textContent = expanded ? "عرض أقل" : `عرض الكل (${total} مصطلحاً)`;
             }
+        };
+
+        // Keep every row visible in SSR HTML for non-JS readers and crawlers,
+        // then collapse rows past previewCount only after JS initializes.
+        toggle.hidden = false;
+        apply(false);
+
+        toggle.addEventListener("click", () => {
+            apply(toggle.getAttribute("aria-expanded") !== "true");
         });
     });
 }
@@ -159,7 +167,8 @@ document.addEventListener("astro:page-load", initTermTables);
     font-weight: 500;
 }
 
-.term-table-extra[hidden] {
+.term-table-extra[hidden],
+.term-table-toggle[hidden] {
     display: none;
 }
 

@@ -14,11 +14,27 @@ const UMAMI_WEBSITE_ID =
     process.env.PUBLIC_UMAMI_WEBSITE_ID || "2b19d504-a7d9-4dd3-9c1f-eae6b66e5d5e";
 const UMAMI_ORIGIN = "https://um.nanosite.app";
 
-// Map each post URL to its frontmatter date so the sitemap serializer can
-// emit a per-URL <lastmod>. The content layer is not importable from the
-// config module, so we read the frontmatter dates directly from disk.
-// Articles live at src/content/posts/<category>/<slug>/index.{md,mdx}.
-const postsByUrl = new Map();
+// Map each route URL to its frontmatter updated/date timestamp so the sitemap
+// serializer can emit a per-URL <lastmod>. The content layer is not importable
+// from the config module, so we read the frontmatter dates directly from disk.
+function parseFrontmatterDate(filePath) {
+    const raw = readFileSync(filePath, "utf8");
+    const match = raw.match(/^---\n([\s\S]*?)\n---/);
+    if (!match) return null;
+    const fm = match[1];
+    const isDraft = /^draft:\s*true\b/m.test(fm);
+    const updatedMatch = fm.match(/^updated:\s*(.+)$/m);
+    const dateMatch = fm.match(/^date:\s*(.+)$/m);
+    const rawDate = (updatedMatch?.[1] ?? dateMatch?.[1])?.trim().replace(/^["']|["']$/g, "");
+    if (!rawDate) return null;
+    const date = new Date(rawDate);
+    if (Number.isNaN(date.valueOf())) return null;
+    return { date, isDraft };
+}
+
+const lastmodByUrl = new Map();
+const latestBySection = new Map();
+let latestPostDate = null;
 const postsDir = join(process.cwd(), "src/content/posts");
 for (const category of readdirSync(postsDir, { withFileTypes: true })) {
     if (!category.isDirectory()) continue;
@@ -28,15 +44,38 @@ for (const category of readdirSync(postsDir, { withFileTypes: true })) {
             .map((name) => join(postsDir, category.name, article.name, name))
             .find((path) => existsSync(path));
         if (!file) continue;
-        const raw = readFileSync(file, "utf8");
-        const match = raw.match(/^---\n([\s\S]*?)\n---/);
-        const dateMatch = match?.[1].match(/^date:\s*(.+)$/m);
-        if (!dateMatch) continue;
-        postsByUrl.set(
-            `https://arabic.dev/posts/${category.name}/${article.name}`,
-            dateMatch[1].trim(),
-        );
+        const parsed = parseFrontmatterDate(file);
+        if (!parsed) continue;
+        lastmodByUrl.set(`https://arabic.dev/posts/${category.name}/${article.name}`, parsed.date);
+        if (!parsed.isDraft) {
+            if (!latestPostDate || parsed.date > latestPostDate) {
+                latestPostDate = parsed.date;
+            }
+            const prevSectionDate = latestBySection.get(category.name);
+            if (!prevSectionDate || parsed.date > prevSectionDate) {
+                latestBySection.set(category.name, parsed.date);
+            }
+        }
     }
+}
+
+const pagesDir = join(process.cwd(), "src/content/pages");
+if (existsSync(pagesDir)) {
+    for (const entry of readdirSync(pagesDir, { withFileTypes: true })) {
+        if (!entry.isFile() || !/\.(?:md|mdx)$/.test(entry.name)) continue;
+        const parsed = parseFrontmatterDate(join(pagesDir, entry.name));
+        if (!parsed) continue;
+        const slug = entry.name.replace(/\.(?:md|mdx)$/, "");
+        lastmodByUrl.set(`https://arabic.dev/${slug}`, parsed.date);
+    }
+}
+
+if (latestPostDate) {
+    lastmodByUrl.set("https://arabic.dev", latestPostDate);
+    lastmodByUrl.set("https://arabic.dev/posts", latestPostDate);
+}
+for (const [section, date] of latestBySection) {
+    lastmodByUrl.set(`https://arabic.dev/posts/${section}`, date);
 }
 
 const mermaidBlocks = {
@@ -194,9 +233,9 @@ export default defineConfig({
         sitemap({
             serialize(item) {
                 const url = item.url.replace(/\/$/, "");
-                const date = postsByUrl.get(url);
-                if (date) {
-                    return { ...item, lastmod: new Date(date).toISOString() };
+                const lastmod = lastmodByUrl.get(url);
+                if (lastmod) {
+                    return { ...item, lastmod: lastmod.toISOString() };
                 }
                 return item;
             },

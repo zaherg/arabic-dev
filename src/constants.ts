@@ -1,3 +1,5 @@
+export const SITE_URL = "https://arabic.dev";
+
 export const arabic_terms = {
     title: "المبرمج العربي",
     description: "مدونة تقنية بالعربية: شروحات ومقالات في البرمجة والبنية التحتية",
@@ -30,4 +32,76 @@ export const arabic_terms = {
     },
     reading_time: "مدة قراءة المقال",
     related_articles: "مقالات ذات صلة",
+};
+
+export const post_sections = {
+    glossary: {
+        label: "المصطلحات",
+        title: "مصطلحات تقنية",
+        description:
+            "شروحات مركّزة للمفاهيم والمصطلحات التقنية الأساسية في البرمجة والبنية التحتية والذكاء الصنعي، مع أمثلة عملية.",
+        intro: "شروحات واضحة للمفاهيم التقنية التي تصادفها يومياً في البرمجة والبنية التحتية والذكاء الصنعي، مع توضيح ما تعنيه فعلياً ومتى تستخدمها.",
+    },
+    tutorials: {
+        label: "الشروحات العملية",
+        title: "شروحات عملية",
+        description:
+            "دروس تطبيقية خطوة بخطوة لبناء حلول وأدوات برمجية قابلة للتشغيل، مع شرح الافتراضات والنتائج.",
+        intro: "دروس عملية تمشي معك من المشكلة إلى نص برمجي قابل للتشغيل، مع شرح الأسباب والافتراضات خلف كل خطوة.",
+    },
+    articles: {
+        label: "المقالات",
+        title: "مقالات وتجارب",
+        description: "مقالات وتجارب عملية في تطوير البرمجيات والبنية التحتية وأدوات المطورين.",
+        intro: "مقالات وتجارب مستفادة من مشكلات حقيقية في تطوير البرمجيات والبنية التحتية.",
+    },
+    tools: {
+        label: "أدوات المطورين",
+        title: "أدوات المطورين",
+        description: "مراجعات وشروحات عملية لأدوات المطورين وبيئات العمل اليومية.",
+        intro: "شروحات عملية لأدوات يعتمد عليها المطورون في عملهم اليومي وحدود كل أداة.",
+    },
+} as const;
+
+export type PostSection = keyof typeof post_sections;
+
+export const organizationLd = {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: arabic_terms.title,
+    alternateName: "arabic.dev",
+    url: `${SITE_URL}/`,
+    logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/apple-touch-icon.png`,
+    },
+    sameAs: ["https://github.com/zaherg/arabic-dev", "https://bsky.app/profile/arabic.dev"],
+};
+
+export const homepageGraphLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            ...organizationLd,
+            foundingDate: "2026",
+            founder: {
+                "@type": "Person",
+                name: "زاهر غيبة",
+                url: "https://zaher.dev",
+                sameAs: ["https://github.com/zaherg"],
+            },
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: `${SITE_URL}/`,
+            name: arabic_terms.title,
+            alternateName: "arabic.dev",
+            description: arabic_terms.description,
+            inLanguage: "ar",
+            publisher: {
+                "@id": `${SITE_URL}/#organization`,
+            },
+        },
+    ],
 };

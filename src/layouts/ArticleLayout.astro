@@ -1,16 +1,17 @@
 ---
 import type { ImageMetadata } from "astro";
+import { getImage, Image } from "astro:assets";
 
 import BackToTop from "@/components/BackToTop.astro";
 import NewsletterCta from "@/components/NewsletterCta.astro";
-import { arabic_terms } from "@/constants";
+import { arabic_terms, organizationLd, type PostSection, post_sections } from "@/constants";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { formattedDate, jsonLd, readingTimeLabel } from "@/utils";
-import { Image } from "astro:assets";
 
 interface RelatedPost {
     title: string;
     href: string;
+    guest?: boolean;
 }
 
 interface Props {
@@ -26,6 +27,7 @@ interface Props {
     updated?: Date;
     faq?: { question: string; answer: string }[];
     relatedPosts?: RelatedPost[];
+    section?: PostSection;
     isPost?: boolean;
     guest?: boolean;
 }
@@ -43,6 +45,7 @@ const {
     updated,
     faq,
     relatedPosts = [],
+    section,
     isPost = true,
     guest = false,
 } = Astro.props;
@@ -51,6 +54,34 @@ const mins = readingTimeLabel(readingTime);
 const pill =
     "whitespace-nowrap rounded-full border border-warm-border bg-warm-note px-2.5 pt-0.5 pb-1.5 text-xs text-warm-secondary";
 
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://arabic.dev";
+const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(pathname, site).toString();
+
+const socialImage = imageUrl
+    ? await getImage({
+          src: imageUrl,
+          width: 1200,
+          format: "jpeg",
+          quality: 84,
+          background: "#fbf7f0",
+      })
+    : null;
+
+const ogImage = socialImage
+    ? {
+          url: new URL(socialImage.src, site).toString(),
+          width: Number(socialImage.attributes.width) || 1200,
+          height: Number(socialImage.attributes.height) || undefined,
+          alt: imageAlt ?? title,
+      }
+    : {
+          url: new URL("/arabic-og.png", site).toString(),
+          width: 1200,
+          height: 800,
+          alt: title,
+      };
+
 const authorLd = {
     "@type": "Person",
     name: author.name,
@@ -58,17 +89,49 @@ const authorLd = {
 };
 
 const dateModified = updated ?? date;
+const sectionMeta = section ? post_sections[section] : undefined;
 
 const blogPosting = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: title,
     description,
+    url: canonicalUrl,
+    mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+    },
     datePublished: date.toISOString(),
     dateModified: dateModified.toISOString(),
     author: authorLd,
+    publisher: organizationLd,
+    image: ogImage.url,
     inLanguage: "ar",
+    ...(categories.length > 0 ? { keywords: categories } : {}),
+    ...(sectionMeta ? { articleSection: sectionMeta.label } : {}),
 };
+
+const breadcrumbItems = [
+    { name: "الرئيسية", item: `${site}/` },
+    { name: "جميع المقالات", item: `${site}/posts/` },
+    ...(section && sectionMeta
+        ? [{ name: sectionMeta.label, item: `${site}/posts/${section}/` }]
+        : []),
+    { name: title, item: canonicalUrl },
+];
+
+const breadcrumbLd = isPost
+    ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbItems.map((entry, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: entry.name,
+              item: entry.item,
+          })),
+      }
+    : null;
 
 const faqItems = faq?.filter((item) => item.question && item.answer) ?? [];
 const faqPage =
@@ -88,8 +151,11 @@ const faqPage =
         : null;
 ---
 
-<BaseLayout title={title} description={description} isPost={isPost}>
+<BaseLayout title={title} description={description} isPost={isPost} ogImage={ogImage}>
     <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(blogPosting)} />
+    {breadcrumbLd && (
+        <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(breadcrumbLd)} />
+    )}
     {faqPage && (
         <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(faqPage)} />
     )}
@@ -185,10 +251,10 @@ const faqPage =
                     <li>
                         <span
                             aria-hidden="true"
-                            title={guest ? arabic_terms.guest_article : undefined}
+                            title={p.guest ? arabic_terms.guest_article : undefined}
                             class:list={[
                                 "ml-2 select-none",
-                                guest ? "text-warm-accent" : "text-warm-secondary/50",
+                                p.guest ? "text-warm-accent" : "text-warm-secondary/50",
                             ]}
                         >
                             &raquo;

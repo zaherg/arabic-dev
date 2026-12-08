@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+
+import notFoundIllustration from "@/assets/404.png";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout
+    title="الصفحة غير موجودة"
+    description="لم نتمكن من العثور على الصفحة التي تبحث عنها في المبرمج العربي."
+>
+    <meta slot="head" name="robots" content="noindex">
+    <section class="py-8 sm:py-12">
+        <h1 class="text-3xl leading-snug font-bold">الصفحة غير موجودة</h1>
+        <p class="mt-3 text-warm-secondary">
+            الرابط الذي طلبته غير متاح أو ربما تغيّر عنوانه. يمكنك العودة إلى الصفحة الرئيسية أو تصفح
+            أرشيف المقالات.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-6">
+            <a
+                href="/"
+                class="underline decoration-warm-accent underline-offset-4 hover:decoration-current"
+            >
+                العودة إلى الرئيسية
+            </a>
+            <a
+                href="/posts/"
+                class="underline decoration-warm-accent underline-offset-4 hover:decoration-current"
+            >
+                جميع المقالات
+            </a>
+        </div>
+        <div class="mx-auto mt-8 w-full max-w-2xl">
+            <Image
+                src={notFoundIllustration}
+                alt="رسم توضيحي لشخصية تحمل عدسة مكبّرة وتنظر إلى إطار مستند فارغ تتوسطه علامة استفهام، وإلى جانبه ورقتان وقابس مفصول للدلالة على صفحة غير موجودة"
+                layout="constrained"
+                loading="eager"
+                fetchpriority="high"
+            />
+        </div>
+    </section>
+</BaseLayout>

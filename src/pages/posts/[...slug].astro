@@ -1,7 +1,9 @@
 ---
-import ArticleLayout from "@/layouts/ArticleLayout.astro";
-import { readingTime } from "@/utils";
 import { type CollectionEntry, getCollection, render } from "astro:content";
+
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
+import { pickRelatedPosts, postSectionOf } from "@/related-posts";
+import { readingTime } from "@/utils";
 
 export const prerender = true;
 
@@ -21,13 +23,18 @@ export async function getStaticPaths() {
 const { post }: { post: CollectionEntry<"posts"> } = Astro.props;
 const { Content } = await render(post);
 
-const relatedPosts = post.id.startsWith("glossary/")
-    ? (await getCollection("posts"))
-          .filter((p) => p.id !== post.id && p.id.startsWith("glossary/") && !p.data.draft)
-          .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-          .map((p) => ({ title: p.data.title, href: `/posts/${p.id}/` }))
-          .slice(0, 3)
-    : [];
+const allPosts = await getCollection("posts");
+const toCandidate = (entry: CollectionEntry<"posts">) => ({
+    id: entry.id,
+    title: entry.data.title,
+    date: entry.data.date,
+    categories: entry.data.categories,
+    draft: entry.data.draft,
+    guest: entry.data.guest,
+});
+
+const relatedPosts = pickRelatedPosts(toCandidate(post), allPosts.map(toCandidate), 3);
+const section = postSectionOf(post.id);
 ---
 
 <ArticleLayout
@@ -42,6 +49,7 @@ const relatedPosts = post.id.startsWith("glossary/")
     readingTime={readingTime(post.body)}
     faq={post.data.faq}
     relatedPosts={relatedPosts}
+    section={section}
     guest={post.data.guest}
 >
     <Content />

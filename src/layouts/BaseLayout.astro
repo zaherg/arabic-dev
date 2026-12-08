@@ -8,17 +8,30 @@ import "@/styles/global.css";
 import { arabic_terms } from "@/constants";
 import { formattedDate } from "@/utils";
 
+interface OgImage {
+    url: string;
+    width?: number;
+    height?: number;
+    alt?: string;
+}
+
 interface Props {
     title: string;
     description?: string;
     isPost?: boolean;
+    ogImage?: OgImage;
 }
 
-const { title, description, isPost = false } = Astro.props;
+const { title, description, isPost = false, ogImage } = Astro.props;
 const fullTitle = title === arabic_terms.title ? title : `${title} · ${arabic_terms.title}`;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://arabic.dev";
 const canonical = new URL(Astro.url.pathname, site).toString();
-const image = new URL("/arabic-og.png", site).toString();
+const image: OgImage = ogImage ?? {
+    url: new URL("/arabic-og.png", site).toString(),
+    width: 1200,
+    height: 800,
+    alt: arabic_terms.title,
+};
 ---
 
 <!doctype html>
@@ -34,13 +47,15 @@ const image = new URL("/arabic-og.png", site).toString();
         <meta property="og:type" content={isPost ? "article" : "website"}>
         <meta property="og:locale" content="ar">
         <meta property="og:url" content={canonical}>
-        <meta property="og:image" content={image}>
-        <meta property="og:image:width" content="1536">
-        <meta property="og:image:height" content="1024">
+        <meta property="og:image" content={image.url}>
+        {image.width && <meta property="og:image:width" content={String(image.width)} />}
+        {image.height && <meta property="og:image:height" content={String(image.height)} />}
+        {image.alt && <meta property="og:image:alt" content={image.alt} />}
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content={fullTitle}>
         {description && <meta name="twitter:description" content={description} />}
-        <meta name="twitter:image" content={image}>
+        <meta name="twitter:image" content={image.url}>
+        {image.alt && <meta name="twitter:image:alt" content={image.alt} />}
         <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">

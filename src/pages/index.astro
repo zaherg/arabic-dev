@@ -1,9 +1,10 @@
 ---
-import ArticlePreview from "@/components/ArticlePreview.astro";
-import { arabic_terms } from "@/constants";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { readingTime, sortedPosts } from "@/utils";
 import { getCollection } from "astro:content";
+
+import ArticlePreview from "@/components/ArticlePreview.astro";
+import { arabic_terms, homepageGraphLd } from "@/constants";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { jsonLd, readingTime, sortedPosts } from "@/utils";
 
 export const prerender = true;
 
@@ -15,13 +16,22 @@ const recent = posts.filter((post) => !starterIds.includes(post.id)).slice(0, 6)
 ---
 
 <BaseLayout title={arabic_terms.title} description={arabic_terms.description}>
+    <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(homepageGraphLd)} />
     <div class="home">
         <header class="pt-5 pb-10 sm:pt-8 sm:pb-12">
             <h1 class="text-3xl font-bold leading-relaxed sm:text-4xl">
                 شروحات تقنية بالعربية، من الفكرة إلى التطبيق.
             </h1>
             <p class="mt-4 text-warm-secondary">
-                في البرمجة والبنية التحتية وأدوات المطورين، مع أمثلة عملية وتوضيح لما يصلح لكل حالة.
+                ينشر المبرمج العربي (<bdi>arabic.dev</bdi>) مقالات وشروحات عملية في البرمجة والبنية
+                التحتية السحابية وأدوات الذكاء الصنعي للمطورين، من أساسيات <bdi>API</bdi> و<bdi
+                    >JWT</bdi
+                >
+                و<bdi>Docker</bdi>
+                و<bdi>Kubernetes</bdi>
+                إلى النماذج اللغوية الكبيرة و<bdi>RAG</bdi>
+                و<bdi>MCP</bdi>
+                وبيئات تشغيل الوكلاء، مع أمثلة قابلة للتطبيق وتوضيح لما يصلح لكل حالة.
             </p>
         </header>
 

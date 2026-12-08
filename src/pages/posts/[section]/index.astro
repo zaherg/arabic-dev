@@ -1,0 +1,98 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+
+import ArticlePreview from "@/components/ArticlePreview.astro";
+import { type PostSection, post_sections, SITE_URL } from "@/constants";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { postSectionOf } from "@/related-posts";
+import { jsonLd, readingTime, sortedPosts } from "@/utils";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+    const posts = sortedPosts(await getCollection("posts"));
+    const bySection = new Map<PostSection, CollectionEntry<"posts">[]>();
+
+    for (const post of posts) {
+        const section = postSectionOf(post.id);
+        if (!section) continue;
+        const list = bySection.get(section) ?? [];
+        list.push(post);
+        bySection.set(section, list);
+    }
+
+    const activeSections = (Object.keys(post_sections) as PostSection[]).filter((key) =>
+        bySection.has(key),
+    );
+
+    return activeSections.map((section) => ({
+        params: { section },
+        props: {
+            section,
+            posts: bySection.get(section) ?? [],
+            activeSections,
+        },
+    }));
+}
+
+interface Props {
+    section: PostSection;
+    posts: CollectionEntry<"posts">[];
+    activeSections: PostSection[];
+}
+
+const { section, posts, activeSections } = Astro.props;
+const meta = post_sections[section];
+const site = Astro.site?.toString().replace(/\/$/, "") ?? SITE_URL;
+const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${site}/` },
+        { "@type": "ListItem", position: 2, name: "جميع المقالات", item: `${site}/posts/` },
+        { "@type": "ListItem", position: 3, name: meta.label, item: `${site}/posts/${section}/` },
+    ],
+};
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+    <script is:inline slot="head" type="application/ld+json" set:html={jsonLd(breadcrumbLd)} />
+    <header class="mb-6">
+        <h1 class="text-3xl leading-snug font-bold">{meta.title}</h1>
+        <p class="mt-3 text-warm-secondary">{meta.intro}</p>
+        <nav aria-label="أقسام المقالات" class="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <a
+                href="/posts/"
+                class="rounded-full border border-warm-border bg-warm-note px-3 py-1 text-warm-secondary transition-colors hover:border-warm-accent hover:text-warm-text"
+            >
+                الكل
+            </a>
+            {activeSections.map((key) => (
+                <a
+                    href={`/posts/${key}/`}
+                    aria-current={key === section ? "page" : undefined}
+                    class:list={[
+                        "rounded-full border px-3 py-1 transition-colors",
+                        key === section
+                            ? "border-warm-accent bg-warm-note font-medium text-warm-text"
+                            : "border-warm-border bg-warm-note text-warm-secondary hover:border-warm-accent hover:text-warm-text",
+                    ]}
+                >
+                    {post_sections[key].label}
+                </a>
+            ))}
+        </nav>
+    </header>
+    <section>
+        {posts.map((p) => (
+            <ArticlePreview
+                title={p.data.title}
+                date={p.data.date}
+                description={p.data.description}
+                readingMinutes={readingTime(p.body)}
+                href={`/posts/${p.id}/`}
+                guest={p.data.guest}
+            />
+        ))}
+    </section>
+</BaseLayout>
