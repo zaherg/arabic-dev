@@ -1,29 +1,132 @@
 ---
-import { arabic_terms } from "@/constants";
+import { arabic_terms, SITE_URL } from "@/constants";
 
 const newsLetter = arabic_terms.newsletter;
+const contribute = arabic_terms.contribute_cta;
+const site = Astro.site?.toString().replace(/\/$/, "") ?? SITE_URL;
+const rssUrl = `${site}/rss.xml`;
 ---
 
-<aside class="mt-12 border-t border-warm-border pt-6">
-    {newsLetter.title && <strong class="mb-2 block font-bold">{newsLetter.title}</strong>}
-    <p class="mb-3 text-sm text-warm-secondary">{newsLetter.note}</p>
-    {newsLetter.action ? (
-        <form action={newsLetter.action} method="post" class="flex gap-2">
-            <input
-                dir="auto"
-                type="email"
-                name="email"
-                required
-                placeholder={newsLetter.placeholder}
-                class="min-w-0 flex-1 rounded-md border border-warm-border bg-transparent px-3 py-1.5 text-sm"
-            />
-            <button type="submit" class="rounded-md bg-warm-accent px-4 py-1.5 text-sm text-white">
-                {newsLetter.button}
-            </button>
-        </form>
-    ) : (
-        <a href="/rss.xml" class="text-sm text-warm-accent hover:underline">
-            ← {newsLetter.rss}
-        </a>
-    )}
+<aside class="mt-12 border-t border-warm-border pt-7">
+    <div class="grid gap-8 sm:grid-cols-2 sm:gap-0">
+        <div class="sm:pe-8">
+            <h2 class="text-lg font-bold text-warm-text">{contribute.title}</h2>
+            <p class="mt-2 mb-4 text-sm text-warm-secondary">{contribute.note}</p>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a
+                    href="/contributions/"
+                    class="inline-flex items-center rounded-md bg-warm-accent px-4 py-2 text-sm font-medium text-warm-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-text"
+                >
+                    {contribute.primary}
+                </a>
+                <a
+                    href={contribute.issues_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center rounded-md border border-warm-border bg-warm-note px-3.5 py-2 text-sm text-warm-text transition-colors hover:border-warm-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-text"
+                >
+                    {contribute.secondary}
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-warm-border pt-6 sm:border-s sm:border-t-0 sm:ps-8 sm:pt-0">
+            {newsLetter.title && (
+                <h2 class="text-lg font-bold text-warm-text">{newsLetter.title}</h2>
+            )}
+            <p class="mt-2 mb-4 text-sm text-warm-secondary">{newsLetter.note}</p>
+            {newsLetter.action ? (
+                <form action={newsLetter.action} method="post" class="flex gap-2">
+                    <input
+                        dir="auto"
+                        type="email"
+                        name="email"
+                        required
+                        placeholder={newsLetter.placeholder}
+                        class="min-w-0 flex-1 rounded-md border border-warm-border bg-warm-note px-3 py-1.5 text-sm"
+                    />
+                    <button
+                        type="submit"
+                        class="rounded-md bg-warm-accent px-4 py-1.5 text-sm font-medium text-warm-bg transition-opacity hover:opacity-90"
+                    >
+                        {newsLetter.button}
+                    </button>
+                </form>
+            ) : (
+                <div class="flex flex-wrap items-center gap-3">
+                    <button
+                        type="button"
+                        data-copy-rss={rssUrl}
+                        data-copy-label={newsLetter.rss}
+                        data-copied-label={arabic_terms.copied}
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-warm-border bg-warm-note px-3.5 py-2 text-sm text-warm-text transition-colors hover:border-warm-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-text data-[copied=true]:border-warm-accent data-[copied=true]:text-warm-accent"
+                    >
+                        <svg
+                            class="size-3.5 shrink-0"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 11a9 9 0 0 1 9 9" />
+                            <path d="M4 4a16 16 0 0 1 16 16" />
+                            <circle cx="5" cy="19" r="1" />
+                        </svg>
+                        <span data-copy-rss-text>{newsLetter.rss}</span>
+                    </button>
+                    <a
+                        href="https://bsky.app/profile/arabic.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-sm text-warm-accent underline underline-offset-4 hover:decoration-current"
+                    >
+                        <bdi>Bluesky</bdi>
+                    </a>
+                    <a
+                        href="/atom.xml"
+                        class="text-sm text-warm-secondary underline underline-offset-4 hover:text-warm-text"
+                    >
+                        <bdi>Atom</bdi>
+                    </a>
+                </div>
+            )}
+        </div>
+    </div>
 </aside>
+
+<script>
+function initRssCopy() {
+    document.querySelectorAll<HTMLButtonElement>("[data-copy-rss]").forEach((btn) => {
+        if (btn.dataset.rssCopyInit === "true") return;
+        btn.dataset.rssCopyInit = "true";
+
+        const label = btn.querySelector<HTMLElement>("[data-copy-rss-text]");
+        const url = btn.dataset.copyRss ?? "/rss.xml";
+        const defaultText = btn.dataset.copyLabel ?? "";
+        const copiedText = btn.dataset.copiedLabel ?? "";
+        let resetTimer: number | undefined;
+
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                if (label) label.textContent = copiedText;
+                btn.dataset.copied = "true";
+                window.clearTimeout(resetTimer);
+                resetTimer = window.setTimeout(() => {
+                    if (label) label.textContent = defaultText;
+                    delete btn.dataset.copied;
+                }, 2000);
+            } catch {
+                window.location.href = url;
+            }
+        });
+    });
+}
+
+initRssCopy();
+document.addEventListener("astro:page-load", initRssCopy);
+</script>

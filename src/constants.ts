@@ -22,13 +22,20 @@ export const arabic_terms = {
     back_to_top: "العودة إلى الأعلى",
     content_license: "المحتوى منشور بموجب رخصة",
     newsletter: {
-        // ponytail: empty until a provider is picked, CTA falls back to RSS
+        // ponytail: empty until a provider is picked, CTA falls back to RSS + Bluesky
         action: "",
-        title: "",
-        note: "يمكنك قراءة المقالات كاملا عن طريق الاشتراك في RSS.",
+        title: "تابع المقالات الجديدة",
+        note: "اقرأ المقالات كاملةً فور نشرها في قارئ الخلاصات أو عبر Bluesky.",
         placeholder: "بريدك الإلكتروني",
         button: "اشترك",
-        rss: "اشترك عبر RSS ليصلك كل جديد",
+        rss: "نسخ رابط RSS",
+    },
+    contribute_cta: {
+        title: "ساهم أو اقترح تصحيحاً",
+        note: "وجدت تفصيلاً ناقصاً أو لديك موضوع تقني يستحق الشرح؟ المشروع مفتوح لمساهمات المطورين عبر GitHub.",
+        primary: "شارك بمقال",
+        secondary: "اقترح موضوعاً أو تصحيحاً",
+        issues_url: "https://github.com/zaherg/arabic-dev/issues/new/choose",
     },
     reading_time: "مدة قراءة المقال",
     related_articles: "مقالات ذات صلة",
